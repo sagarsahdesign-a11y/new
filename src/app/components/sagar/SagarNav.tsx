@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
+import { useLocation, useNavigate } from "react-router";
 
 export function SagarNav() {
   const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const progressScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 10);
@@ -12,8 +15,12 @@ export function SagarNav() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const handleLogoClick = () => {
+    if (pathname === "/") {
+      document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate("/");
+    }
   };
 
   return (
@@ -36,8 +43,8 @@ export function SagarNav() {
       <div className="relative max-w-[1400px] mx-auto px-8 h-[56px] flex items-center justify-between">
         {/* Logo — sagar shah */}
         <button
-          onClick={() => scrollTo("hero")}
-          className="flex flex-col leading-tight hover:opacity-70 transition-opacity"
+          onClick={handleLogoClick}
+          className="flex flex-col leading-tight hover:opacity-70 transition-opacity cursor-pointer"
         >
           <span
             className="text-[15px] font-bold text-black tracking-[-0.5px]"

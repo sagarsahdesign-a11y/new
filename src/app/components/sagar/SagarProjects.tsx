@@ -1,10 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
-
-import imgZenTrade from "figma:asset/52b02a43db4d0613ecf46e3dd610007591a2dbe4.png";
-import imgMountainBrew from "figma:asset/431eb795336bfd99c8210ab1dd1ccd27d77a59ff.png";
-import imgAirX from "figma:asset/1f205bbc9e941684def733c865e09cc52bf6876a.png";
-import imgActivePulse from "figma:asset/a4cf8aee1656fa2ff54c13e29216281cc27a3d80.png";
+import { Link } from "react-router";
+import { projects, type ProjectData } from "../../../data/projects";
 
 /* ——————————————————————————————————
    CSS for responsive breakpoints
@@ -29,68 +26,6 @@ const projectsCSS = `
 `;
 
 /* ——————————————————————————————————
-   Card data
-   —————————————————————————————————— */
-interface ProjectData {
-  id: string;
-  title: string;
-  category: string;
-  studyLabel: string;
-  image: string;
-  fallbackBg: string;
-  bottomCategory: string;
-  bottomTitle: string;
-  link: string;
-}
-
-const projects: ProjectData[] = [
-  {
-    id: "zentrade",
-    title: "ZenTrade",
-    category: "A TRADING APP",
-    studyLabel: "UI Case Study",
-    image: imgZenTrade,
-    fallbackBg: "#1a3a8f",
-    bottomCategory: "SEAMLESS TRADING PLATFORM",
-    bottomTitle: "ZenTrade",
-    link: "https://www.behance.net/gallery/217897807/ZenTrade-Trading-App-Ui-Design",
-  },
-  {
-    id: "mountainbrew",
-    title: "Mountain\nBrew",
-    category: "CAFE MOBILE APP",
-    studyLabel: "UI Case Study",
-    image: imgMountainBrew,
-    fallbackBg: "#1e2d5a",
-    bottomCategory: "CAFE MOBILE APP CASE STUDY",
-    bottomTitle: "Mountain Brew",
-    link: "https://www.behance.net/gallery/213575215/Cafe-Mobile-App-Case-Study",
-  },
-  {
-    id: "airx",
-    title: "AirX",
-    category: "AIRLINE WEBSITE",
-    studyLabel: "UI Case Study",
-    image: imgAirX,
-    fallbackBg: "#2563eb",
-    bottomCategory: "PREDICT WEBSITE REDESIGN",
-    bottomTitle: "AirX",
-    link: "https://www.behance.net/gallery/217897693/AirX-Airline-Website-Design",
-  },
-  {
-    id: "activepulse",
-    title: "ActivePulse",
-    category: "FITNESS APP",
-    studyLabel: "UI Case Study",
-    image: imgActivePulse,
-    fallbackBg: "#dc2626",
-    bottomCategory: "HUGGL 2.0 · CASE STUDY",
-    bottomTitle: "ActivePulse",
-    link: "https://www.behance.net/gallery/204619533/ActivePulse-Fitness-Tracking-App-design",
-  },
-];
-
-/* ——————————————————————————————————
    Single project card
    —————————————————————————————————— */
 function ProjectCard({ p, index }: { p: ProjectData; index: number }) {
@@ -99,31 +34,8 @@ function ProjectCard({ p, index }: { p: ProjectData; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
-  const openLink = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    window.open(p.link, "_blank", "noopener,noreferrer");
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: (index % 2) * 0.12 }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onClick={openLink}
-      style={{
-        borderRadius: 22,
-        overflow: "hidden",
-        cursor: "pointer",
-        transition: "transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s cubic-bezier(0.23,1,0.32,1)",
-        transform: hovered ? "translateY(-8px)" : "translateY(0)",
-        boxShadow: hovered
-          ? "0 20px 50px rgba(0,0,0,0.15)"
-          : "0 2px 12px rgba(0,0,0,0.06)",
-      }}
-    >
+  const cardInner = (
+    <>
       {/* ─── Thumbnail area ─── */}
       <div
         className="project-card-thumb"
@@ -264,6 +176,49 @@ function ProjectCard({ p, index }: { p: ProjectData; index: number }) {
           </svg>
         </div>
       </div>
+    </>
+  );
+
+  const linkClassName =
+    "block no-underline text-inherit rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#313131]";
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: (index % 2) * 0.12 }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        borderRadius: 22,
+        overflow: "hidden",
+        transition: "transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s cubic-bezier(0.23,1,0.32,1)",
+        transform: hovered ? "translateY(-8px)" : "translateY(0)",
+        boxShadow: hovered
+          ? "0 20px 50px rgba(0,0,0,0.15)"
+          : "0 2px 12px rgba(0,0,0,0.06)",
+      }}
+    >
+      {p.caseStudy ? (
+        <Link
+          to={p.caseStudy}
+          aria-label={`Open ${p.bottomTitle} case study`}
+          className={linkClassName}
+        >
+          {cardInner}
+        </Link>
+      ) : (
+        <a
+          href={p.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View ${p.bottomTitle} on Behance`}
+          className={linkClassName}
+        >
+          {cardInner}
+        </a>
+      )}
     </motion.div>
   );
 }
