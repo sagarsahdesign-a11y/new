@@ -11,12 +11,17 @@ export interface CaseStudyHeroData {
   coverAlt: string;
   coverWidth: number;
   coverHeight: number;
+  coverMaxWidth?: number;
   facts: CaseStudyFact[];
 }
 
 export interface CaseStudyOverviewData {
   paragraphs: string[];
-  myRole: string[];
+  labeledParagraphs?: {
+    label: string;
+    text: string;
+  }[];
+  myRole?: string[];
 }
 
 export interface CaseStudyProblemRow {
@@ -39,6 +44,19 @@ export interface CaseStudyPersonaData {
   dayInLife: string;
   painPoints: string;
   quote: string;
+}
+
+export interface CaseStudyPersonaProfile {
+  initials: string;
+  name: string;
+  subtitle: string;
+  background?: string[];
+  goals?: string[];
+  needs?: string[];
+  sections?: {
+    heading: string;
+    items: string[];
+  }[];
 }
 
 export interface CaseStudyMatrixQuadrant {
@@ -65,19 +83,31 @@ export interface CaseStudyComparison {
   final: CaseStudyImageItem;
 }
 
+export interface CaseStudyProcessStep {
+  number: string;
+  title: string;
+  body: string;
+}
+
 export interface CaseStudyProcessPhase {
   label: string;
-  steps: {
-    number: string;
-    title: string;
-    body: string;
-  }[];
+  steps: CaseStudyProcessStep[];
 }
 
 export interface CaseStudyProcessData {
-  phases: CaseStudyProcessPhase[];
+  phases?: CaseStudyProcessPhase[];
   comparisons?: CaseStudyComparison[];
   wireframes?: CaseStudyImageItem[];
+}
+
+export interface CaseStudyUserFlowData {
+  steps: string[];
+  note?: string;
+}
+
+export interface CaseStudyIAGroup {
+  title: string;
+  items: string[];
 }
 
 export interface CaseStudyScreenItem {
@@ -96,6 +126,17 @@ export interface CaseStudyScreensData {
   darkBg: string;
   lightBg: string;
   items: CaseStudyScreenItem[];
+}
+
+export interface CaseStudyFinalScreenGroup {
+  title: string;
+  description: string;
+  desktopCols: 2 | 4;
+  screens: CaseStudyImageItem[];
+}
+
+export interface CaseStudyFinalScreensData {
+  groups: CaseStudyFinalScreenGroup[];
 }
 
 export interface CaseStudyFlowScreen {
@@ -123,21 +164,34 @@ export interface CaseStudyEdgeStatesData {
   screens: CaseStudyImageItem[];
 }
 
+export interface CaseStudyColorSwatch {
+  name: string;
+  hex: string;
+  lightText: boolean;
+}
+
 export interface CaseStudyDesignSystemData {
   heading: string;
   fontName: string;
   logoSrc: string;
-  swatches: {
-    name: string;
-    hex: string;
-    lightText: boolean;
-  }[];
+  swatches: CaseStudyColorSwatch[];
   typeScale: {
     role: string;
     sample: string;
     size: string;
     weight: string;
   }[];
+}
+
+export interface CaseStudyDashboardData {
+  image: CaseStudyImageItem;
+}
+
+export interface CaseStudyDesignDetailItem {
+  number: string;
+  title: string;
+  description: string;
+  image: CaseStudyImageItem;
 }
 
 export interface CaseStudyOutcomeData {
@@ -155,11 +209,26 @@ export interface CaseStudyData {
   problems?: CaseStudyProblemRow[];
   research?: CaseStudyResearchData;
   persona?: CaseStudyPersonaData;
+  processSteps?: CaseStudyProcessStep[];
+  personas?: CaseStudyPersonaProfile[];
   prioritization?: CaseStudyPrioritizationData;
+  userFlow?: CaseStudyUserFlowData;
+  informationArchitecture?: CaseStudyIAGroup[];
+  paperWireframes?: {
+    intro: string;
+    image?: CaseStudyImageItem;
+    images?: CaseStudyImageItem[];
+  };
   process?: CaseStudyProcessData;
   screens?: CaseStudyScreensData;
+  finalScreens?: CaseStudyFinalScreensData;
+  colors?: CaseStudyColorSwatch[];
+  typeface?: string;
+  mockups?: CaseStudyImageItem[];
   flows?: CaseStudyFlowsData;
   edgeStates?: CaseStudyEdgeStatesData;
+  dashboard?: CaseStudyDashboardData;
+  designDetails?: CaseStudyDesignDetailItem[];
   designSystem?: CaseStudyDesignSystemData;
   outcome?: CaseStudyOutcomeData;
 }

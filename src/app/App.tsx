@@ -20,6 +20,8 @@ import { SagarTestimonials } from './components/sagar/SagarTestimonials';
 import { SagarFooter } from './components/sagar/SagarFooter';
 
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'));
+const SecurityPage = lazy(() => import('./pages/SecurityPage'));
+const Exploit2DetectPage = lazy(() => import('./pages/Exploit2DetectPage'));
 
 function HomePage() {
   return (
@@ -83,6 +85,22 @@ export default function App() {
           element={
             <Suspense fallback={<div className="min-h-screen bg-[#f7f7f7]" />}>
               <CaseStudyPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/security"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-[#f7f7f7]" />}>
+              <SecurityPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/security/exploit2detect"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-[#f7f7f7]" />}>
+              <Exploit2DetectPage />
             </Suspense>
           }
         />

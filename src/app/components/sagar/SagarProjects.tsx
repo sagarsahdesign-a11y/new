@@ -77,7 +77,7 @@ function ProjectCard({ p, index }: { p: ProjectData; index: number }) {
         <div style={{ position: "absolute", top: 14, left: 14, display: "flex", gap: 6 }}>
           <span
             style={{
-              background: "rgba(255,255,255,0.2)",
+              background: p.lightCover ? "rgba(0,0,0,0.55)" : "rgba(255,255,255,0.2)",
               backdropFilter: "blur(8px)",
               WebkitBackdropFilter: "blur(8px)",
               color: "white",
@@ -92,7 +92,7 @@ function ProjectCard({ p, index }: { p: ProjectData; index: number }) {
           </span>
           <span
             style={{
-              background: "rgba(255,255,255,0.2)",
+              background: p.lightCover ? "rgba(0,0,0,0.55)" : "rgba(255,255,255,0.2)",
               backdropFilter: "blur(8px)",
               WebkitBackdropFilter: "blur(8px)",
               color: "white",

@@ -54,7 +54,12 @@ export function CaseStudyHero({ hero }: CaseStudyHeroProps) {
           ))}
         </dl>
 
-        <div className="mt-8 md:mt-10 rounded-[22px] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)] bg-[#EAEEF8]">
+        <div
+          className={`mt-8 md:mt-10 rounded-[22px] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)] bg-[#EAEEF8] ${
+            hero.coverMaxWidth ? "mx-auto" : ""
+          }`}
+          style={hero.coverMaxWidth ? { maxWidth: hero.coverMaxWidth } : undefined}
+        >
           <img
             src={hero.cover}
             alt={hero.coverAlt}

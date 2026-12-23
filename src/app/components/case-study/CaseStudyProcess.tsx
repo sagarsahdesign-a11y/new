@@ -7,64 +7,72 @@ interface CaseStudyProcessProps {
 }
 
 export function CaseStudyProcess({ process, accent }: CaseStudyProcessProps) {
-  return (
-    <RevealSection className="py-14 md:py-20">
-      <div className="max-w-[1200px] mx-auto px-6">
-        <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium block mb-3">
-          Process
-        </span>
-        <h2 className="text-[26px] md:text-[32px] font-semibold tracking-[-0.04em] leading-[1.15] text-[#313131] mb-10">
-          From research to interface
-        </h2>
+  const hasPhases = Boolean(process.phases && process.phases.length > 0);
 
-        {/* Timeline phases */}
-        <div className="relative">
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute top-[28px] left-0 right-0 h-px bg-[#e8e8e8]"
-          />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {process.phases.map((phase, phaseIdx) => (
+  return (
+    <RevealSection
+      className={`py-14 md:py-20 ${hasPhases ? "" : "border-b border-[#e8e8e8]"}`}
+    >
+      <div className="max-w-[1200px] mx-auto px-6">
+        {hasPhases && (
+          <>
+            <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium block mb-3">
+              Process
+            </span>
+            <h2 className="text-[26px] md:text-[32px] font-semibold tracking-[-0.04em] leading-[1.15] text-[#313131] mb-10">
+              From research to interface
+            </h2>
+
+            {/* Timeline phases */}
+            <div className="relative mb-16">
               <div
-                key={phase.label}
-                className={phaseIdx === 0 ? "lg:col-span-9" : "lg:col-span-3"}
-              >
-                <p
-                  className="text-[11px] uppercase tracking-[0.08em] font-medium mb-5"
-                  style={{ color: phaseIdx === 1 ? accent : "#6f6f6f" }}
-                >
-                  {phase.label}
-                </p>
-                <div
-                  className={`grid grid-cols-1 ${
-                    phaseIdx === 0 ? "sm:grid-cols-3" : ""
-                  } gap-6 lg:gap-8`}
-                >
-                  {phase.steps.map((step) => (
-                    <div
-                      key={step.number}
-                      className="relative pt-4 border-t border-[#e8e8e8] lg:border-t-0"
+                aria-hidden="true"
+                className="hidden lg:block absolute top-[28px] left-0 right-0 h-px bg-[#e8e8e8]"
+              />
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                {process.phases!.map((phase, phaseIdx) => (
+                  <div
+                    key={phase.label}
+                    className={phaseIdx === 0 ? "lg:col-span-9" : "lg:col-span-3"}
+                  >
+                    <p
+                      className="text-[11px] uppercase tracking-[0.08em] font-medium mb-5"
+                      style={{ color: phaseIdx === 1 ? accent : "#6f6f6f" }}
                     >
-                      <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium block mb-2">
-                        {step.number}
-                      </span>
-                      <h3 className="text-[22px] font-semibold tracking-[-0.03em] text-[#313131] mb-2">
-                        {step.title}
-                      </h3>
-                      <p className="text-[15px] leading-[1.6] text-[#5f5f5f]">
-                        {step.body}
-                      </p>
+                      {phase.label}
+                    </p>
+                    <div
+                      className={`grid grid-cols-1 ${
+                        phaseIdx === 0 ? "sm:grid-cols-3" : ""
+                      } gap-6 lg:gap-8`}
+                    >
+                      {phase.steps.map((step) => (
+                        <div
+                          key={step.number}
+                          className="relative pt-4 border-t border-[#e8e8e8] lg:border-t-0"
+                        >
+                          <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium block mb-2">
+                            {step.number}
+                          </span>
+                          <h3 className="text-[22px] font-semibold tracking-[-0.03em] text-[#313131] mb-2">
+                            {step.title}
+                          </h3>
+                          <p className="text-[15px] leading-[1.6] text-[#5f5f5f]">
+                            {step.body}
+                          </p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
+          </>
+        )}
 
         {/* Wireframes -> final */}
         {process.comparisons && process.comparisons.length > 0 && (
-          <div className="mt-16 pt-12 border-t border-[#e8e8e8]">
+          <div className={hasPhases ? "pt-12 border-t border-[#e8e8e8]" : ""}>
             <h3 className="text-[22px] md:text-[26px] font-semibold tracking-[-0.03em] text-[#313131] mb-8">
               Wireframes &rarr; final
             </h3>

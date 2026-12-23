@@ -1,7 +1,7 @@
 import imgZenTrade from "../assets/zentrade-card-cover.jpg";
-import imgMountainBrew from "figma:asset/431eb795336bfd99c8210ab1dd1ccd27d77a59ff.png";
-import imgAirX from "figma:asset/1f205bbc9e941684def733c865e09cc52bf6876a.png";
-import imgActivePulse from "figma:asset/a4cf8aee1656fa2ff54c13e29216281cc27a3d80.png";
+import imgMountainBrew from "../assets/mountainbrew-card-cover.jpg";
+import imgAirX from "../assets/airx-card-cover.jpg";
+import imgActivePulse from "../assets/activepulse-card-cover.jpg";
 
 export interface ProjectData {
   id: string;
@@ -14,6 +14,7 @@ export interface ProjectData {
   bottomTitle: string;
   link: string;
   caseStudy?: string;
+  lightCover?: boolean;
 }
 
 export const projects: ProjectData[] = [
@@ -28,6 +29,7 @@ export const projects: ProjectData[] = [
     bottomTitle: "ZenTrade",
     link: "https://www.behance.net/gallery/217897807/ZenTrade-Trading-App-Ui-Design",
     caseStudy: "/work/zentrade",
+    lightCover: true,
   },
   {
     id: "mountainbrew",
@@ -39,6 +41,8 @@ export const projects: ProjectData[] = [
     bottomCategory: "CAFE MOBILE APP CASE STUDY",
     bottomTitle: "Mountain Brew",
     link: "https://www.behance.net/gallery/213575215/Cafe-Mobile-App-Case-Study",
+    caseStudy: "/work/mountainbrew",
+    lightCover: true,
   },
   {
     id: "airx",
@@ -47,9 +51,11 @@ export const projects: ProjectData[] = [
     studyLabel: "UI Case Study",
     image: imgAirX,
     fallbackBg: "#2563eb",
-    bottomCategory: "PREDICT WEBSITE REDESIGN",
+    bottomCategory: "AIRLINE WEBSITE DESIGN",
     bottomTitle: "AirX",
     link: "https://www.behance.net/gallery/217897693/AirX-Airline-Website-Design",
+    caseStudy: "/work/airx",
+    lightCover: true,
   },
   {
     id: "activepulse",
@@ -58,8 +64,10 @@ export const projects: ProjectData[] = [
     studyLabel: "UI Case Study",
     image: imgActivePulse,
     fallbackBg: "#dc2626",
-    bottomCategory: "HUGGL 2.0 · CASE STUDY",
+    bottomCategory: "FITNESS TRACKING APP",
     bottomTitle: "ActivePulse",
     link: "https://www.behance.net/gallery/204619533/ActivePulse-Fitness-Tracking-App-design",
+    caseStudy: "/work/activepulse",
+    lightCover: true,
   },
 ];
