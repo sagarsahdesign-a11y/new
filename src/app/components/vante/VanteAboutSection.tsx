@@ -49,7 +49,7 @@ export function VanteAboutSection({
   return (
     <section
       id={id}
-      className="px-6 md:px-10 py-20 md:py-28 border-t border-[var(--line)] transition-colors duration-300"
+      className="px-4 sm:px-6 md:px-10 py-16 md:py-28 border-t border-[var(--line)] transition-colors duration-300"
     >
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left: Tilted Interactive Profile Card */}
@@ -59,7 +59,7 @@ export function VanteAboutSection({
             onPointerMove={handleCardPointerMove}
             onPointerEnter={handleCardPointerEnter}
             onPointerLeave={handleCardPointerLeave}
-            className="w-full max-w-[330px] rounded-[28px] border border-[var(--line)] bg-[var(--surface)] p-3.5 will-change-transform"
+            className="w-full max-w-[280px] sm:max-w-[330px] rounded-[28px] border border-[var(--line)] bg-[var(--surface)] p-3.5 will-change-transform"
             style={{
               transform: cardTransform,
               transition: cardHovered
@@ -184,7 +184,7 @@ export function VanteAboutSection({
               href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--ink)] hover:opacity-90 hover:scale-[1.03] active:scale-[0.97] text-[var(--bg)] px-6 h-[42px] text-[13px] font-medium no-underline transition-all duration-200"
+              className="group inline-flex items-center gap-2 rounded-full bg-[var(--ink)] hover:opacity-90 hover:scale-[1.03] active:scale-[0.97] text-[var(--bg)] px-6 min-h-[44px] text-[13px] font-medium no-underline transition-all duration-200"
             >
               <ArrowDown
                 size={14}
@@ -198,7 +198,7 @@ export function VanteAboutSection({
               href={secondaryHref}
               target={secondaryHref.startsWith('http') ? '_blank' : undefined}
               rel={secondaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-              className="group inline-flex items-center gap-2 rounded-full border border-[var(--pill-border)] bg-transparent text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] hover:scale-[1.03] active:scale-[0.97] px-6 h-[42px] text-[13px] font-medium no-underline transition-all duration-200"
+              className="group inline-flex items-center gap-2 rounded-full border border-[var(--pill-border)] bg-transparent text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] hover:scale-[1.03] active:scale-[0.97] px-6 min-h-[44px] text-[13px] font-medium no-underline transition-all duration-200"
             >
               <span>{secondaryLabel}</span>
               <ArrowRight

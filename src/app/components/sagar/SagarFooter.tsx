@@ -21,7 +21,7 @@ export function SagarFooter() {
                 href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--pill-border)] px-5 h-[38px] text-[11px] font-vante-mono uppercase tracking-[0.06em] text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--pill-border)] px-5 min-h-[44px] text-[11px] font-vante-mono uppercase tracking-[0.06em] text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
               >
                 <span>VIEW RESUME</span>
                 <span aria-hidden="true">→</span>
@@ -29,7 +29,7 @@ export function SagarFooter() {
 
               <a
                 href="mailto:sagar.sah.design@gmail.com"
-                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--pill-border)] px-5 h-[38px] text-[11px] font-vante-mono uppercase tracking-[0.06em] text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--pill-border)] px-5 min-h-[44px] text-[11px] font-vante-mono uppercase tracking-[0.06em] text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
               >
                 <span>DROP AN EMAIL</span>
                 <span aria-hidden="true">@</span>
@@ -37,7 +37,7 @@ export function SagarFooter() {
             </div>
           </div>
 
-          <div className="flex gap-14 md:pr-6">
+          <div className="flex flex-wrap gap-10 sm:gap-14 md:pr-6">
             <ul className="space-y-1.5 text-[18px] md:text-[20px] font-normal tracking-[-0.02em] list-none p-0 m-0">
               <li>
                 <a

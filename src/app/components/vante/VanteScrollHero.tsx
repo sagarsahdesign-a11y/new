@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { LiquidThemeToggle } from './LiquidThemeToggle';
+import { EyeFollowButton } from './EyeFollowButton';
 
 const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
@@ -234,7 +235,7 @@ void main(){
         W = window.innerWidth;
         H = window.innerHeight;
         asp = W / H;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, W < 768 ? 1.5 : 2));
         renderer.setSize(W, H, false);
         camera.aspect = asp;
         camera.fov = asp < 16 / 9 ? (Math.atan(0.561 / asp) * 360) / Math.PI : FOV;
@@ -333,7 +334,7 @@ void main(){
 
       function renderScene() {
         const pp = p;
-        const startRun = asp < 0.9 ? -8 : -24;
+        const startRun = asp < 0.9 ? -4 : -24;
         const run = mix(startRun, 76, span(pp, 0, 0.58));
         if (l1Ref.current) l1Ref.current.style.transform = `translate3d(${run}vw,0,0)`;
         if (l2Ref.current) l2Ref.current.style.transform = `translate3d(${-run}vw,0,0)`;
@@ -391,6 +392,7 @@ void main(){
       };
 
       const onPointerMove = (e: PointerEvent) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         const nameEl = nameRef.current;
         const stage = stageRef.current;
         if (!nameEl || !stage) return;
@@ -497,10 +499,10 @@ void main(){
           <nav className="acts">
             <LiquidThemeToggle />
             <Link to={switchTo}>{switchLabel}</Link>
-            <a href="mailto:sagar.sah.design@gmail.com">
-              <i />
-              LET&apos;S TALK
-            </a>
+            <EyeFollowButton
+              href="mailto:sagar.sah.design@gmail.com"
+              text="LET'S TALK"
+            />
             <button type="button" className="vante-pill" onClick={onMenuClick}>
               MENU
               <b />

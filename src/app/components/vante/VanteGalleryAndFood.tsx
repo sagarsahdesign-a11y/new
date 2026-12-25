@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import imgFood1 from "figma:asset/4875d2e7eace8935728c8128fe0300301e18efbf.png";
 import imgFood2 from "figma:asset/ad57675cce8614b44d61408bb1d546ead2f05e52.png";
 import imgFood3 from "figma:asset/1425c6c587a9f1a9a59917b6089716e183ea714f.png";
@@ -51,37 +51,64 @@ export const SAGAR_GALLERY_PHOTOS = [
 export function VanteGalleryAndFood() {
   const [paused, setPaused] = useState(false);
   const [foodPaused, setFoodPaused] = useState(false);
+  const [travelInView, setTravelInView] = useState(true);
+  const [foodInView, setFoodInView] = useState(true);
+  const travelRef = useRef<HTMLElement | null>(null);
+  const foodRef = useRef<HTMLElement | null>(null);
+
+  const reducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === travelRef.current) setTravelInView(entry.isIntersecting);
+          if (entry.target === foodRef.current) setFoodInView(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    if (travelRef.current) obs.observe(travelRef.current);
+    if (foodRef.current) obs.observe(foodRef.current);
+    return () => obs.disconnect();
+  }, []);
 
   // Varied editorial card sizes matching the top-aligned gallery marquee
   const foodHeights = [
-    "w-[220px] sm:w-[250px] h-[310px] sm:h-[360px]",
-    "w-[190px] sm:w-[215px] h-[190px] sm:h-[215px]",
-    "w-[230px] sm:w-[265px] h-[300px] sm:h-[350px]",
-    "w-[210px] sm:w-[240px] h-[230px] sm:h-[260px]",
-    "w-[195px] sm:w-[220px] h-[200px] sm:h-[225px]",
-    "w-[215px] sm:w-[245px] h-[225px] sm:h-[255px]",
+    "w-[180px] sm:w-[250px] h-[250px] sm:h-[360px]",
+    "w-[160px] sm:w-[215px] h-[160px] sm:h-[215px]",
+    "w-[190px] sm:w-[265px] h-[240px] sm:h-[350px]",
+    "w-[175px] sm:w-[240px] h-[195px] sm:h-[260px]",
+    "w-[165px] sm:w-[220px] h-[170px] sm:h-[225px]",
+    "w-[180px] sm:w-[245px] h-[190px] sm:h-[255px]",
   ];
 
   return (
     <>
       {/* Pure Rounded-Card Travel Photo Strip */}
       <section
+        ref={travelRef}
         aria-label="Travel photography strip"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="w-full py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none transition-colors duration-300"
+        onTouchStart={() => setPaused(true)}
+        onTouchEnd={() => setPaused(false)}
+        className="w-full py-14 sm:py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none touch-pan-y transition-colors duration-300"
       >
         <div
-          className="flex gap-4 w-max will-change-transform"
+          className="flex gap-3 sm:gap-4 w-max will-change-transform"
           style={{
-            animation: "scrollL 75s linear infinite",
-            animationPlayState: paused ? "paused" : "running",
+            animation: reducedMotion ? "none" : "scrollL 75s linear infinite",
+            animationPlayState: paused || !travelInView ? "paused" : "running",
           }}
         >
           {[...SAGAR_GALLERY_PHOTOS, ...SAGAR_GALLERY_PHOTOS].map((photo, idx) => (
             <div
               key={`${photo.src}-${idx}`}
-              className="w-[260px] sm:w-[310px] md:w-[340px] aspect-[4/4.4] shrink-0 rounded-[18px] overflow-hidden bg-[var(--surface-2)]"
+              className="w-[210px] sm:w-[310px] md:w-[340px] aspect-[4/4.4] shrink-0 rounded-[16px] sm:rounded-[18px] overflow-hidden bg-[var(--surface-2)]"
             >
               <img
                 src={photo.src}
@@ -102,16 +129,19 @@ export function VanteGalleryAndFood() {
 
       {/* Top-Aligned Varied-Height Food Marquee */}
       <section
+        ref={foodRef}
         aria-label="Food and midnight cooking"
         onMouseEnter={() => setFoodPaused(true)}
         onMouseLeave={() => setFoodPaused(false)}
-        className="w-full py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none transition-colors duration-300"
+        onTouchStart={() => setFoodPaused(true)}
+        onTouchEnd={() => setFoodPaused(false)}
+        className="w-full py-14 sm:py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none touch-pan-y transition-colors duration-300"
       >
         <div
-          className="flex items-start gap-4 w-max will-change-transform"
+          className="flex items-start gap-3 sm:gap-4 w-max will-change-transform"
           style={{
-            animation: "scrollL 44s linear infinite",
-            animationPlayState: foodPaused ? "paused" : "running",
+            animation: reducedMotion ? "none" : "scrollL 44s linear infinite",
+            animationPlayState: foodPaused || !foodInView ? "paused" : "running",
           }}
         >
           {[...foods, ...foods].map((item, idx) => (

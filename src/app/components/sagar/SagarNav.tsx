@@ -3,6 +3,7 @@ import { Shield, Palette, ArrowUpRight } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { RESUME_URL } from "../../../data/securityPortfolio";
 import { LiquidThemeToggle } from "../vante/LiquidThemeToggle";
+import { EyeFollowButton } from "../vante/EyeFollowButton";
 
 export function SagarNav() {
   const { scrollYProgress } = useScroll();
@@ -75,13 +76,15 @@ export function SagarNav() {
             <ArrowUpRight size={13} aria-hidden="true" />
           </a>
 
-          <a
+          <EyeFollowButton
             href="mailto:sagar.sah.design@gmail.com"
-            className="inline-flex items-center gap-2 rounded-full border border-[rgba(244,241,234,0.55)] text-[#f4f1ea] px-3.5 h-[32px] text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[#f4f1ea] hover:text-[#0a0a0b] transition-colors"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-current" />
-            <span>LET&apos;S TALK</span>
-          </a>
+            text="LET'S TALK"
+            buttonColor="#f4f1ea"
+            textColor="#0a0a0b"
+            eyeColor="#0a0a0b"
+            pupilColor="#f4f1ea"
+            className="hidden sm:inline-flex"
+          />
         </div>
       </div>
     </header>

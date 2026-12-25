@@ -31,8 +31,13 @@ export function StackedProjectDeck({
 }: StackedProjectDeckProps) {
   const navigate = useNavigate();
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const swipedRef = useRef(false);
   const [progress, setProgress] = useState(0); // continuous 0 .. items.length - 1
   const [manualOffset, setManualOffset] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
 
   const count = items.length;
   const reducedMotion =
@@ -49,12 +54,17 @@ export function StackedProjectDeck({
       setProgress(p);
     };
 
+    const onResize = () => {
+      setIsMobile(window.innerWidth < 640);
+      onScroll();
+    };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', onResize);
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
     };
   }, [count]);
 
@@ -74,14 +84,35 @@ export function StackedProjectDeck({
     setManualOffset((prev) => prev + delta);
   };
 
+  const onDeckTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length !== 1) return;
+    swipedRef.current = false;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
+  };
+
+  const onDeckTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || e.changedTouches.length === 0) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+      swipedRef.current = true;
+      stepCard(dx < 0 ? 1 : -1);
+    }
+  };
+
   return (
     <section
       id={id}
       ref={trackRef}
       className="relative w-full border-t border-[var(--line)]"
-      style={{ height: `${Math.max(220, count * 85)}vh` }}
+      style={{ height: `${Math.max(200, count * (isMobile ? 65 : 85))}vh` }}
     >
-      <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-between py-12 md:py-16 px-6 md:px-10 bg-[var(--bg)] transition-colors duration-300">
+      <div className="sticky top-0 h-[100dvh] overflow-hidden flex flex-col justify-between py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 bg-[var(--bg)] transition-colors duration-300">
         {/* Top Header */}
         <div className="max-w-[1360px] w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[var(--line)]">
           <div>
@@ -105,7 +136,11 @@ export function StackedProjectDeck({
         </div>
 
         {/* Center Stacked Wallet Deck */}
-        <div className="relative flex-1 w-full max-w-[780px] mx-auto flex items-center justify-center pt-16 md:pt-20">
+        <div
+          onTouchStart={onDeckTouchStart}
+          onTouchEnd={onDeckTouchEnd}
+          className="relative flex-1 w-full max-w-[780px] mx-auto flex items-center justify-center pt-10 sm:pt-16 md:pt-20 touch-pan-y"
+        >
           {items.map((item, idx) => {
             // Distance in deck: 0 = front, 1..count-1 = behind, (-1..0) = sliding down off-screen
             let d = idx - effectiveProgress;
@@ -120,8 +155,8 @@ export function StackedProjectDeck({
               ? 1 + exitFrac * 0.03
               : Math.max(0.7, 1 - d * 0.065);
             const ty = isExiting
-              ? exitFrac * 520
-              : -d * 30;
+              ? exitFrac * (isMobile ? 360 : 520)
+              : -d * (isMobile ? 18 : 30);
             const opacity = isExiting
               ? Math.max(0, 1 - exitFrac * 1.15)
               : d > 4.2
@@ -134,6 +169,10 @@ export function StackedProjectDeck({
                 key={item.id}
                 type="button"
                 onClick={() => {
+                  if (swipedRef.current) {
+                    swipedRef.current = false;
+                    return;
+                  }
                   if (Math.abs(d) < 0.25) {
                     openItem(item);
                   } else {
@@ -141,7 +180,7 @@ export function StackedProjectDeck({
                   }
                 }}
                 aria-label={`${item.title} — ${Math.abs(d) < 0.25 ? 'Open project' : 'Bring to front'}`}
-                className="absolute w-full max-w-[540px] aspect-[16/10] rounded-[22px] overflow-hidden border border-[var(--line)] bg-[var(--surface)] p-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
+                className="absolute w-full max-w-[540px] aspect-[16/10] rounded-[18px] sm:rounded-[22px] overflow-hidden border border-[var(--line)] bg-[var(--surface)] p-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
                 style={{
                   zIndex,
                   opacity,
@@ -181,7 +220,7 @@ export function StackedProjectDeck({
             <button
               type="button"
               onClick={() => openItem(current)}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] text-[var(--bg)] px-6 h-[38px] text-[13px] font-medium border-none cursor-pointer hover:opacity-85 transition-opacity"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] text-[var(--bg)] px-5 sm:px-6 min-h-[44px] text-[13px] font-medium border-none cursor-pointer hover:opacity-85 transition-opacity"
             >
               <span>{current.title}</span>
               <ArrowUpRight size={14} aria-hidden="true" />
@@ -191,7 +230,7 @@ export function StackedProjectDeck({
               type="button"
               onClick={() => stepCard(-1)}
               aria-label="Previous project"
-              className="w-9 h-9 rounded-full border border-[var(--pill-border)] bg-transparent text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors flex items-center justify-center cursor-pointer"
+              className="w-11 h-11 rounded-full border border-[var(--pill-border)] bg-transparent text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors flex items-center justify-center cursor-pointer"
             >
               <ArrowUp size={15} />
             </button>
@@ -199,7 +238,7 @@ export function StackedProjectDeck({
               type="button"
               onClick={() => stepCard(1)}
               aria-label="Next project"
-              className="w-9 h-9 rounded-full border border-[var(--pill-border)] bg-transparent text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors flex items-center justify-center cursor-pointer"
+              className="w-11 h-11 rounded-full border border-[var(--pill-border)] bg-transparent text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors flex items-center justify-center cursor-pointer"
             >
               <ArrowDown size={15} />
             </button>

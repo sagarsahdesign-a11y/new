@@ -210,13 +210,13 @@ export default function UiUxHomePage() {
       {/* 5. Capabilities Accordion */}
       <section
         id="contact"
-        className="px-6 md:px-10 py-20 md:py-24 border-t border-[var(--line)]"
+        className="px-4 sm:px-6 md:px-10 py-16 md:py-24 border-t border-[var(--line)]"
       >
         <div className="max-w-[1360px] mx-auto">
           <p className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--mid)] mb-2">
             DESIGN EXPERTISE
           </p>
-          <h2 className="text-[32px] md:text-[44px] font-normal tracking-[-0.04em] text-[var(--ink)] mb-10">
+          <h2 className="text-[32px] md:text-[44px] font-normal tracking-[-0.04em] text-[var(--ink)] mb-8 md:mb-10">
             What I bring to the table.
           </h2>
 
@@ -224,21 +224,22 @@ export default function UiUxHomePage() {
             {needItems.map((item, i) => {
               const isOpen = openAcc === i;
               return (
-                <div key={item.title} className="py-5">
+                <div key={item.title} className="py-1">
                   <button
                     type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setOpenAcc(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-none p-0 text-[var(--ink)] cursor-pointer"
+                    className="w-full py-4 min-h-[52px] flex items-center justify-between gap-4 text-left bg-transparent border-none text-[var(--ink)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
                   >
-                    <span className="text-[18px] md:text-[22px] font-normal tracking-[-0.02em]">
+                    <span className="text-[17px] sm:text-[18px] md:text-[22px] font-normal tracking-[-0.02em] leading-[1.3]">
                       {item.title}
                     </span>
-                    <span className="text-[var(--mid)]">
+                    <span className="text-[var(--mid)] shrink-0">
                       {isOpen ? <Minus size={18} /> : <Plus size={18} />}
                     </span>
                   </button>
                   {isOpen && (
-                    <p className="mt-3 text-[15px] leading-[1.6] text-[var(--mid)] max-w-[65ch]">
+                    <p className="pb-4 text-[15px] leading-[1.6] text-[var(--mid)] max-w-[65ch]">
                       {item.detail}
                     </p>
                   )}
