@@ -2,6 +2,7 @@ import imgZenTrade from "../assets/zentrade-card-cover.jpg";
 import imgMountainBrew from "../assets/mountainbrew-card-cover.jpg";
 import imgAirX from "../assets/airx-card-cover.jpg";
 import imgActivePulse from "../assets/activepulse-card-cover.jpg";
+import imgZumlo from "../assets/zumlo-card-cover.jpg";
 
 export interface ProjectData {
   id: string;
@@ -68,6 +69,19 @@ export const projects: ProjectData[] = [
     bottomTitle: "ActivePulse",
     link: "https://www.behance.net/gallery/204619533/ActivePulse-Fitness-Tracking-App-design",
     caseStudy: "/work/activepulse",
+    lightCover: true,
+  },
+  {
+    id: "zumlo",
+    title: "Zumlo 2.0",
+    category: "WELLNESS & MOOD APP",
+    studyLabel: "UI Case Study",
+    image: imgZumlo,
+    fallbackBg: "#043A4E",
+    bottomCategory: "MOOD & STRESS TRACKER",
+    bottomTitle: "Zumlo 2.0",
+    link: "https://www.behance.net/sagarsahdesign",
+    caseStudy: "/work/zumlo",
     lightCover: true,
   },
 ];

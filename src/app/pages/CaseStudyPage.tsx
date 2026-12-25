@@ -30,6 +30,18 @@ export default function CaseStudyPage() {
   const study = slug ? caseStudies[slug] : undefined;
 
   useEffect(() => {
+    const prevTheme =
+      window.localStorage.getItem("sagar-theme") ||
+      document.documentElement.getAttribute("data-theme") ||
+      "dark";
+    document.documentElement.setAttribute("data-theme", "light");
+
+    return () => {
+      document.documentElement.setAttribute("data-theme", prevTheme);
+    };
+  }, [slug]);
+
+  useEffect(() => {
     if (!study) return;
 
     const prevTitle = document.title;
@@ -56,7 +68,7 @@ export default function CaseStudyPage() {
   }
 
   return (
-    <main className="bg-[#f7f7f7] text-[#313131] overflow-x-hidden">
+    <main className="case-study-theme bg-[var(--bg)] text-[var(--ink)] overflow-x-hidden transition-colors duration-300">
       <article>
         <CaseStudyHero hero={study.hero} />
 

@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router";
 import { RESUME_URL } from "../../../data/securityPortfolio";
+import { EyeFollowButton } from "../vante/EyeFollowButton";
 
 export function SagarFooter() {
   const { pathname } = useLocation();
@@ -16,7 +17,14 @@ export function SagarFooter() {
               <span className="block">something real</span>
             </h2>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="mailto:sagar.sah.design@gmail.com"
+              className="mt-5 inline-block text-[16px] sm:text-[18px] font-normal tracking-[-0.02em] text-[var(--mid)] hover:text-[var(--ink)] no-underline transition-colors break-all"
+            >
+              sagar.sah.design@gmail.com
+            </a>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={RESUME_URL}
                 target="_blank"
@@ -27,13 +35,14 @@ export function SagarFooter() {
                 <span aria-hidden="true">→</span>
               </a>
 
-              <a
+              <EyeFollowButton
                 href="mailto:sagar.sah.design@gmail.com"
-                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--pill-border)] px-5 min-h-[44px] text-[11px] font-vante-mono uppercase tracking-[0.06em] text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
-              >
-                <span>DROP AN EMAIL</span>
-                <span aria-hidden="true">@</span>
-              </a>
+                text="LET'S TALK"
+                eyeSizePx={28}
+                pupilSizePx={8}
+                padding="6px 6px 6px 18px"
+                className="min-h-[44px]"
+              />
             </div>
           </div>
 

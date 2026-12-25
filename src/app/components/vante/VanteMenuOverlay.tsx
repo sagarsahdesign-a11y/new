@@ -116,6 +116,13 @@ export function VanteMenuOverlay({
         </div>
 
         <a
+          href="mailto:sagar.sah.design@gmail.com"
+          className="inline-flex items-center min-h-[44px] font-vante-mono text-[12px] text-[var(--mid)] hover:text-[var(--ink)] no-underline break-all"
+        >
+          sagar.sah.design@gmail.com
+        </a>
+
+        <a
           href={RESUME_URL}
           target="_blank"
           rel="noopener noreferrer"

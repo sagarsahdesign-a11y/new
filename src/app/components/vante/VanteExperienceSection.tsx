@@ -7,6 +7,7 @@ import { ConclaveText } from "./ConclaveText";
 export interface ExperienceEntry {
   number: string;
   monogram: string;
+  logoSrc?: string;
   company: string;
   role: string;
   shortPeriod: string;
@@ -276,12 +277,21 @@ export function VanteExperienceSection({
 
             const companyCard = (
               <div className="rounded-[16px] bg-[var(--surface)] border border-[var(--line)]/70 px-4 py-3.5 flex items-center gap-3.5 transition-colors duration-200 group-hover:border-[var(--ink)]/25">
-                <span
-                  aria-hidden="true"
-                  className="w-10 h-10 rounded-[10px] bg-[var(--ink)] text-[var(--bg)] flex items-center justify-center text-[13px] font-semibold tracking-[-0.02em] shrink-0"
-                >
-                  {item.monogram}
-                </span>
+                {item.logoSrc ? (
+                  <img
+                    src={item.logoSrc}
+                    alt={`${item.company} logo`}
+                    loading="lazy"
+                    className="w-10 h-10 rounded-[10px] object-cover border border-[var(--line)]/70 bg-white shrink-0"
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="w-10 h-10 rounded-[10px] bg-[var(--ink)] text-[var(--bg)] flex items-center justify-center text-[13px] font-semibold tracking-[-0.02em] shrink-0"
+                  >
+                    {item.monogram}
+                  </span>
+                )}
                 <div className="min-w-0">
                   <div className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--ink)] truncate">
                     {item.company}
@@ -374,12 +384,21 @@ export function VanteExperienceSection({
                   className="w-full p-4 min-h-[64px] flex items-center justify-between gap-3 text-left bg-transparent border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <span
-                      aria-hidden="true"
-                      className="w-10 h-10 rounded-[10px] bg-[var(--ink)] text-[var(--bg)] flex items-center justify-center text-[13px] font-semibold tracking-[-0.02em] shrink-0"
-                    >
-                      {item.monogram}
-                    </span>
+                    {item.logoSrc ? (
+                      <img
+                        src={item.logoSrc}
+                        alt={`${item.company} logo`}
+                        loading="lazy"
+                        className="w-10 h-10 rounded-[10px] object-cover border border-[var(--line)]/70 bg-white shrink-0"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="w-10 h-10 rounded-[10px] bg-[var(--ink)] text-[var(--bg)] flex items-center justify-center text-[13px] font-semibold tracking-[-0.02em] shrink-0"
+                      >
+                        {item.monogram}
+                      </span>
+                    )}
                     <div className="min-w-0">
                       <div className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--ink)] truncate">
                         {item.company}

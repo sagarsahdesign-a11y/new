@@ -46,6 +46,7 @@ export function EyeFollowButton({
   const [rightPupilPos, setRightPupilPos] = useState({ x: 0, y: 0 });
   const [centerPupilPos, setCenterPupilPos] = useState({ x: 0, y: 0 });
   const [isBlinking, setIsBlinking] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const pupilSize = useMemo(
     () => Math.min(pupilSizePx, eyeSizePx * 0.8),
@@ -168,9 +169,33 @@ export function EyeFollowButton({
     </div>
   );
 
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!href.startsWith('mailto:')) return;
+    const email = href.replace(/^mailto:/i, '').split('?')[0];
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(email).catch(() => {});
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    }
+
+    const isTouchDevice =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(pointer: coarse)').matches;
+
+    if (!isTouchDevice) {
+      e.preventDefault();
+      window.open(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    }
+  };
+
   return (
     <motion.a
       href={href}
+      onClick={handleClick}
       whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
       whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 400, damping: 24 }}
@@ -188,7 +213,7 @@ export function EyeFollowButton({
         whiteSpace: 'nowrap',
       }}
     >
-      <span>{text}</span>
+      <span>{copied ? 'COPIED ✓' : text}</span>
       <div
         ref={containerRef}
         aria-hidden="true"

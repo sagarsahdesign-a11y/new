@@ -18,7 +18,7 @@ export function SagarNav() {
   if (isHomeOrSecurity) {
     return (
       <motion.div
-        className="fixed top-0 left-0 h-[2px] bg-[#f4f1ea] z-50 origin-left pointer-events-none"
+        className="fixed top-0 left-0 h-[2px] bg-[var(--ink)] z-50 origin-left pointer-events-none"
         style={{ scaleX: progressScaleX, width: "100%" }}
       />
     );
@@ -29,29 +29,32 @@ export function SagarNav() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0b]/92 backdrop-blur-md border-b border-[rgba(244,241,234,0.14)]">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--line)] text-[var(--ink)] transition-colors duration-300">
       <motion.div
-        className="absolute top-0 left-0 h-[2px] bg-[#f4f1ea] z-50 origin-left"
+        className="absolute top-0 left-0 h-[2px] bg-[var(--ink)] z-50 origin-left"
         style={{ scaleX: progressScaleX, width: "100%" }}
       />
 
-      <div className="max-w-[1360px] mx-auto px-6 h-[56px] flex items-center justify-between gap-4">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-[56px] flex items-center justify-between gap-3">
         <button
           onClick={handleLogoClick}
-          className="flex items-center gap-2 text-[17px] font-semibold tracking-[0.09em] text-[#f4f1ea] hover:opacity-75 transition-opacity cursor-pointer bg-transparent border-none p-0 shrink-0"
+          className="flex items-center gap-2 text-[16px] sm:text-[17px] font-semibold tracking-[0.09em] text-[var(--ink)] hover:opacity-75 transition-opacity cursor-pointer bg-transparent border-none p-0 shrink-0 min-h-[44px]"
         >
-          <svg width="18" height="15" viewBox="0 0 22 18" fill="#f4f1ea" aria-hidden="true">
+          <svg width="18" height="15" viewBox="0 0 22 18" fill="currentColor" aria-hidden="true">
             <path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z" />
           </svg>
           <span>SAGAR</span>
         </button>
 
-        <div className="flex items-center gap-2.5 shrink-0">
-          <LiquidThemeToggle />
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="scale-[0.88] sm:scale-100 origin-right">
+            <LiquidThemeToggle />
+          </div>
+
           {isSecurity ? (
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(244,241,234,0.55)] text-[#f4f1ea] px-3.5 h-[32px] text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[#f4f1ea] hover:text-[#0a0a0b] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pill-border)] text-[var(--ink)] px-3 sm:px-3.5 h-[32px] text-[11px] sm:text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
             >
               <Palette size={13} aria-hidden="true" />
               <span>UI/UX</span>
@@ -59,10 +62,11 @@ export function SagarNav() {
           ) : (
             <Link
               to="/security"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(244,241,234,0.55)] text-[#f4f1ea] px-3.5 h-[32px] text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[#f4f1ea] hover:text-[#0a0a0b] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pill-border)] text-[var(--ink)] px-3 sm:px-3.5 h-[32px] text-[11px] sm:text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
             >
               <Shield size={13} aria-hidden="true" />
-              <span>CYBER SECURITY</span>
+              <span className="hidden xs:inline sm:inline">CYBER SECURITY</span>
+              <span className="xs:hidden sm:hidden">SECURITY</span>
             </Link>
           )}
 
@@ -70,7 +74,7 @@ export function SagarNav() {
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[rgba(244,241,234,0.55)] text-[#f4f1ea] px-3.5 h-[32px] text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[#f4f1ea] hover:text-[#0a0a0b] transition-colors"
+            className="hidden md:inline-flex items-center gap-1 rounded-full border border-[var(--pill-border)] text-[var(--ink)] px-3.5 h-[32px] text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
           >
             <span>RESUME</span>
             <ArrowUpRight size={13} aria-hidden="true" />
@@ -79,10 +83,6 @@ export function SagarNav() {
           <EyeFollowButton
             href="mailto:sagar.sah.design@gmail.com"
             text="LET'S TALK"
-            buttonColor="#f4f1ea"
-            textColor="#0a0a0b"
-            eyeColor="#0a0a0b"
-            pupilColor="#f4f1ea"
             className="hidden sm:inline-flex"
           />
         </div>

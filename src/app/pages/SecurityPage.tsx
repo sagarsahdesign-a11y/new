@@ -24,6 +24,7 @@ const secExperienceEntries: ExperienceEntry[] = [
   {
     number: "01",
     monogram: "RS",
+    logoSrc: "/logos/rash-studio.png",
     company: "RASH Studio",
     role: "Founder & Product Designer",
     shortPeriod: "Dec 2026 – Present",
@@ -43,6 +44,7 @@ const secExperienceEntries: ExperienceEntry[] = [
   {
     number: "02",
     monogram: "UX",
+    logoSrc: "/logos/ux-pilot.png",
     company: "UX Pilot AI",
     role: "Design & Content Partner",
     shortPeriod: "May 2026 – Present",
@@ -62,6 +64,7 @@ const secExperienceEntries: ExperienceEntry[] = [
   {
     number: "03",
     monogram: "FR",
+    logoSrc: "/logos/freelance.png",
     company: "Freelance",
     role: "Product Designer",
     shortPeriod: "Jan 2024 – Present",
@@ -88,6 +91,7 @@ const secExperienceEntries: ExperienceEntry[] = [
   {
     number: "04",
     monogram: "TX",
+    logoSrc: "/logos/thiranex.png",
     company: "THIRANEX",
     role: "Cyber Security Intern",
     shortPeriod: "Jun 2026 – Jul 2026",

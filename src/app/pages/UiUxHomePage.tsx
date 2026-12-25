@@ -12,6 +12,7 @@ const uiuxExperience: ExperienceEntry[] = [
   {
     number: "01",
     monogram: "RS",
+    logoSrc: "/logos/rash-studio.png",
     company: "RASH Studio",
     role: "Founder & Product Designer",
     shortPeriod: "Dec 2026 – Present",
@@ -31,6 +32,7 @@ const uiuxExperience: ExperienceEntry[] = [
   {
     number: "02",
     monogram: "UX",
+    logoSrc: "/logos/ux-pilot.png",
     company: "UX Pilot AI",
     role: "Design & Content Partner",
     shortPeriod: "May 2026 – Present",
@@ -50,6 +52,7 @@ const uiuxExperience: ExperienceEntry[] = [
   {
     number: "03",
     monogram: "FR",
+    logoSrc: "/logos/freelance.png",
     company: "Freelance",
     role: "Product Designer",
     shortPeriod: "Jan 2024 – Present",
@@ -76,6 +79,7 @@ const uiuxExperience: ExperienceEntry[] = [
   {
     number: "04",
     monogram: "TX",
+    logoSrc: "/logos/thiranex.png",
     company: "THIRANEX",
     role: "Cyber Security Intern",
     shortPeriod: "Jun 2026 – Jul 2026",
@@ -107,7 +111,7 @@ const uiuxRibbonItems: VanteCardItem[] = [
   { title: "Materia — Interior Architecture", src: "/ribbon/ribbon-1.jpg", kind: "image" },
   { title: "Velo — Borderless Payments", src: "/ribbon/ribbon-2.jpg", kind: "image" },
   { title: "Orva — Casa Brisa, Mallorca", src: "/ribbon/ribbon-3.jpg", kind: "image" },
-  { title: "Mood & Wellness Tracker", src: "/ribbon/ribbon-4.jpg", kind: "image" },
+  { title: "Mood & Wellness Tracker", src: "/ribbon/ribbon-4.jpg", kind: "image", to: "/work/zumlo" },
   { title: "Velune — Beauty Editorial", src: "/ribbon/ribbon-5.jpg", kind: "image" },
   { title: "Formpick — Design Directory", src: "/ribbon/ribbon-6.jpg", kind: "image" },
   { title: "UI Folio — Dolomites Concept", src: "/ribbon/ribbon-7.jpg", kind: "image" },

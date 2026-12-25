@@ -14,13 +14,31 @@ export function LiquidThemeToggle() {
   const [animating, setAnimating] = useState(false);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    window.localStorage.setItem('sagar-theme', theme);
-  }, [theme]);
+    const syncFromDom = () => {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'light' || attr === 'dark') {
+        setTheme((prev) => (prev === attr ? prev : attr));
+      }
+    };
+
+    const observer = new MutationObserver(syncFromDom);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const toggle = () => {
     setAnimating(true);
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      if (!window.location.pathname.startsWith('/work/')) {
+        window.localStorage.setItem('sagar-theme', next);
+      }
+      return next;
+    });
     window.setTimeout(() => setAnimating(false), 380);
   };
 
