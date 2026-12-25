@@ -1,20 +1,175 @@
-import { useEffect } from "react";
-import { ArrowDown, ArrowUpRight, MapPin, Award, GraduationCap } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Plus, Minus } from "lucide-react";
+import { Link } from "react-router";
 import {
   RESUME_URL,
+  exploit2Detect,
+  researchPublications,
   securityAbout,
   securityCertifications,
   securityEducation,
   securityExperience,
-  securityHero,
   securityProjects,
   technicalSkills,
 } from "../../data/securityPortfolio";
-import { Exploit2DetectSection } from "../components/security/Exploit2DetectSection";
-import { SecurityResearchSection } from "../components/security/SecurityResearchSection";
-import { SecurityHero } from "../components/security/SecurityHero";
+import { Exploit2DetectArchitecture } from "../components/security/Exploit2DetectArchitecture";
+import { VanteScrollHero, type VanteCardItem } from "../components/vante/VanteScrollHero";
+import { VanteMenuOverlay } from "../components/vante/VanteMenuOverlay";
+import { VanteGalleryAndFood } from "../components/vante/VanteGalleryAndFood";
+import { StackedProjectDeck, type StackProjectItem } from "../components/vante/StackedProjectDeck";
+import { VanteAboutSection } from "../components/vante/VanteAboutSection";
+import { VanteExperienceSection, type ExperienceEntry } from "../components/vante/VanteExperienceSection";
+
+const secExperienceEntries: ExperienceEntry[] = [
+  {
+    number: "01",
+    monogram: "RS",
+    company: "RASH Studio",
+    role: "Founder & Product Designer",
+    shortPeriod: "Dec 2026 – Present",
+    date: "December 2026 – Present",
+    employmentType: "Independent Studio",
+    description:
+      "Started RASH Studio with my brother, bringing product design and development together to build websites and digital products.",
+    contributions: [
+      "Lead product design, visual direction and user experience.",
+      "Translate client requirements into user flows, prototypes and interfaces.",
+      "Work closely with my brother on frontend implementation and design quality.",
+    ],
+    skills: ["Product Design", "Art Direction", "Figma", "Web Design", "Collaboration"],
+    ctaLabel: "Visit Studio",
+    ctaHref: "https://rashstudio.in/",
+  },
+  {
+    number: "02",
+    monogram: "UX",
+    company: "UX Pilot AI",
+    role: "Design & Content Partner",
+    shortPeriod: "May 2026 – Present",
+    date: "May 2026 – Present",
+    employmentType: "Paid Collaboration / Remote",
+    description:
+      "Partnering with UX Pilot AI to explore AI-assisted design workflows, test product features and share practical insights with the design community.",
+    contributions: [
+      "Tested AI-powered design features and shared usability feedback.",
+      "Created sponsored educational content around real design workflows.",
+      "Shared practical design experiments with my LinkedIn community of over 11,000 followers.",
+    ],
+    skills: ["AI-Assisted Design", "Product Feedback", "Usability", "Content Design"],
+    ctaLabel: "View Collaboration",
+    ctaHref: "https://lnkd.in/p/drXtD2an",
+  },
+  {
+    number: "03",
+    monogram: "FR",
+    company: "Freelance",
+    role: "Product Designer",
+    shortPeriod: "Jan 2024 – Present",
+    date: "January 2024 – Present",
+    employmentType: "Self-employed / Remote",
+    description:
+      "Delivered five paid projects for four clients, designing web and mobile experiences from early concepts through implementation.",
+    contributions: [
+      "Worked directly with clients to understand requirements and define user flows.",
+      "Designed responsive interfaces, interactive prototypes and reusable components.",
+      "Collaborated with developers and built selected interfaces using HTML, CSS, JavaScript and Framer.",
+    ],
+    skills: [
+      "Product Design",
+      "UX Research",
+      "Figma",
+      "Prototyping",
+      "Design Systems",
+      "Frontend Development",
+    ],
+    ctaLabel: "Explore UI/UX Work",
+    ctaTo: "/",
+  },
+  {
+    number: "04",
+    monogram: "TX",
+    company: "THIRANEX",
+    role: "Cyber Security Intern",
+    shortPeriod: "Jun 2026 – Jul 2026",
+    date: "June 2026 – July 2026",
+    employmentType: "Internship",
+    description:
+      "Built security tooling and hardened authentication workflows during my internship—experience that directly shapes how I design for user privacy, trust, and secure product experiences.",
+    contributions: [
+      "Developed a password strength analysis tool and vulnerability assessment application.",
+      "Developed a phishing email detection model using Scikit-learn.",
+      "Implemented secure authentication with password hashing and session management.",
+    ],
+    skills: ["Password Security", "Vulnerability Assessment", "Session Auth", "User Trust"],
+    ctaLabel: "Explore Security Projects",
+    ctaHref: "#sec-projects",
+  },
+];
+
+const securityStackItems: StackProjectItem[] = [
+  {
+    id: "exploit2detect",
+    number: "01",
+    title: exploit2Detect.title,
+    category: "FINAL YEAR PROJECT · 2026",
+    image: exploit2Detect.cover,
+    to: "/security/exploit2detect",
+  },
+  ...securityProjects.map((p, idx) => ({
+    id: p.number,
+    number: `0${idx + 2}`,
+    title: p.title,
+    category: p.stack,
+    image: p.cover,
+    href: p.liveUrl ?? p.repoUrl,
+  })),
+];
+
+const securityRibbonItems: VanteCardItem[] = [
+  {
+    title: exploit2Detect.title,
+    src: exploit2Detect.cover,
+    kind: "image",
+    to: "/security/exploit2detect",
+  },
+  ...securityProjects.map((p) => ({
+    title: p.title,
+    src: p.cover,
+    kind: "image" as const,
+    href: p.liveUrl ?? p.repoUrl,
+  })),
+  {
+    title: "SessionTrace — Coming Soon",
+    src: "/ribbon/sessiontrace.jpg",
+    kind: "image",
+  },
+];
+
+const securityAccordionItems = [
+  ...technicalSkills.map((g) => ({
+    title: g.category,
+    detail: g.items.join(" · "),
+  })),
+  ...securityExperience.map((e) => ({
+    title: `${e.role} — ${e.org} (${e.period})`,
+    detail: e.bullets.join(" "),
+  })),
+  {
+    title: `${securityEducation.degree} in ${securityEducation.field} (${securityEducation.period})`,
+    detail: `${securityEducation.institution}, ${securityEducation.location}. Coursework: ${securityEducation.coursework.join(", ")}.`,
+  },
+  {
+    title: "Certifications & Job Simulations",
+    detail: securityCertifications
+      .map((c) => `${c.name} (${c.issuer}, ${c.date})`)
+      .join(" · "),
+  },
+];
 
 export default function SecurityPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openAcc, setOpenAcc] = useState<number | null>(0);
+
   useEffect(() => {
     const prevTitle = document.title;
     document.title = "Sagar Shah — Cybersecurity Analyst & Detection Engineer";
@@ -24,205 +179,173 @@ export default function SecurityPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#f7f7f7] text-[#313131] overflow-x-hidden">
-      {/* 02. HERO SECTION (matching UI/UX Hero) */}
-      <SecurityHero />
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] transition-colors duration-300">
+      {/* 1. Vante 900vh Scroll Video Ribbon Hero */}
+      <VanteScrollHero
+        key="security-hero"
+        items={securityRibbonItems}
+        line1="DETECT &"
+        line2="DEFEND"
+        caption="Detection engineering, SIEM validation and blue-team research."
+        bottomLeft="Controlled attack replay, Wazuh SIEM rules and security tooling by Sagar Shah."
+        bottomMid={["WAZUH", "MITRE", "CLOUD", "RESEARCH"]}
+        bottomRight="EXPLORE SECURITY"
+        hintText="SCROLL TO EXPLORE"
+        switchLabel="UI/UX DESIGN"
+        switchTo="/"
+        onMenuClick={() => setMenuOpen(true)}
+      />
 
-      {/* INTRO, CTAs & STATISTICS */}
-      <section id="sec-intro" className="py-14 md:py-20 border-t border-b border-[#e8e8e8]">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#d6d6d6] bg-white px-4 py-1.5 mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#fe6301]" />
-            <span className="text-[13px] font-medium text-[#313131]">
-              {securityHero.availability}
-            </span>
+      <VanteMenuOverlay
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        links={[
+          { label: "Security Projects", id: "sec-projects" },
+          { label: "Exploit2Detect", id: "sec-featured" },
+          { label: "Research", id: "sec-research" },
+          { label: "About", id: "sec-about" },
+          { label: "Toolkit & CV", id: "sec-contact" },
+        ]}
+        switchLabel="SWITCH TO UI/UX DESIGN"
+        switchTo="/"
+      />
+
+      {/* 2. Selected Security Projects (Stacked Wallet Deck) */}
+      <StackedProjectDeck
+        id="sec-projects"
+        eyebrow="SECURITY ENGINEERING / BLUE TEAM & AUTOMATION"
+        heading="Selected Security Projects"
+        ctaLabel="GITHUB"
+        ctaHref="https://github.com/sagarsahdesign-a11y"
+        items={securityStackItems}
+      />
+
+      {/* 3. Exploit2Detect Architecture & Drift Evidence */}
+      <section
+        id="sec-featured"
+        className="px-6 md:px-10 py-20 md:py-24 border-t border-[var(--line)]"
+      >
+        <div className="max-w-[1360px] mx-auto">
+          <div className="max-w-[740px] mb-10">
+            <p className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--mid)] mb-2">
+              {exploit2Detect.badge}
+            </p>
+            <h2 className="text-[32px] md:text-[44px] font-normal tracking-[-0.04em] leading-[1.05] text-[var(--ink)] mb-3">
+              {exploit2Detect.title}: {exploit2Detect.subtitle}
+            </h2>
+            <p className="text-[16px] leading-[1.6] text-[var(--mid)]">
+              {exploit2Detect.solution}
+            </p>
           </div>
 
-          <h2 className="text-[28px] sm:text-[36px] md:text-[42px] font-semibold tracking-[-0.04em] leading-[1.1] text-[#313131] max-w-[24ch]">
-            {securityHero.title}
-          </h2>
-
-          <p className="mt-5 text-[16px] md:text-[18px] leading-[1.65] text-[#5f5f5f] max-w-[65ch]">
-            {securityHero.subtitle}
-          </p>
-
-          <p className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#5f5f5f]">
-            <MapPin size={15} className="text-[#fe6301]" aria-hidden="true" />
-            {securityHero.location}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#sec-featured"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#313131] text-white px-6 py-3 text-[14px] font-medium no-underline hover:opacity-90 transition-opacity"
-            >
-              Explore My Work
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#d0d0d0] bg-white text-[#313131] px-6 py-3 text-[14px] font-medium no-underline hover:bg-[#f0f0f0] transition-colors"
-            >
-              Download Resume
-              <ArrowDown size={15} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-[13px] font-medium text-[#6f6f6f]">
-            {securityHero.socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target={s.external ? "_blank" : undefined}
-                rel={s.external ? "noopener noreferrer" : undefined}
-                className="hover:text-[#313131] transition-colors no-underline text-[#6f6f6f]"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
-
-          {/* Statistics */}
-          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {securityHero.stats.map((st) => (
-              <div
-                key={st.label}
-                className="rounded-[22px] border border-[#e8e8e8] bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
-              >
-                <p className="text-[34px] md:text-[42px] font-semibold tracking-[-0.04em] text-[#313131] leading-none">
-                  {st.value}
-                </p>
-                <p className="mt-3 text-[14px] text-[#5f5f5f]">{st.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 03. ABOUT ME */}
-      <section id="sec-about" className="py-14 md:py-20 border-b border-[#e8e8e8]">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium block mb-3">
-            About Me
-          </span>
-          <h2 className="text-[26px] md:text-[32px] font-semibold tracking-[-0.04em] leading-[1.15] text-[#313131] mb-8">
-            {securityAbout.heading}
-          </h2>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 space-y-4 text-[16px] md:text-[17px] leading-[1.65] text-[#5f5f5f] max-w-[65ch]">
-              {securityAbout.paragraphs.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 border border-[var(--line)] bg-white p-4">
+              <Exploit2DetectArchitecture />
             </div>
 
-            <div className="lg:col-span-5 rounded-[22px] border border-[#e8e8e8] bg-white p-6 md:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-              <h3 className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium mb-4">
-                Personal Details
+            <div className="lg:col-span-5">
+              <h3 className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--mid)] mb-4">
+                DETECTION VALIDATION RESULTS
               </h3>
-              <dl className="divide-y divide-[#e8e8e8]">
-                {securityAbout.details.map((d) => (
+              <div className="border-t border-[var(--line)] divide-y divide-[var(--line)] mb-6">
+                {exploit2Detect.demoResults.map((r) => (
                   <div
-                    key={d.label}
-                    className="py-2.5 flex items-center justify-between gap-4 text-[14px]"
+                    key={r.phase}
+                    className="py-3.5 flex items-center justify-between text-[14px]"
                   >
-                    <dt className="text-[#5f5f5f]">{d.label}</dt>
-                    <dd className="text-[#313131] font-medium text-right">
-                      {d.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 04. FEATURED PROJECT — EXPLOIT2DETECT */}
-      <Exploit2DetectSection />
-
-      {/* 05. SELECTED SECURITY PROJECTS */}
-      <section id="sec-projects" className="py-14 md:py-20 border-b border-[#e8e8e8]">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium block mb-3">
-            Selected Security Projects
-          </span>
-          <h2 className="text-[26px] md:text-[32px] font-semibold tracking-[-0.04em] leading-[1.15] text-[#313131] mb-10">
-            Security Tools &amp; Labs
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {securityProjects.map((p) => (
-              <article
-                key={p.number}
-                className="group rounded-[22px] border border-[#e8e8e8] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.06)] overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
-              >
-                <div>
-                  <div className="h-[220px] overflow-hidden bg-[#eef2f8]">
-                    <img
-                      src={p.cover}
-                      alt={`${p.title} minimalist studio cover`}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"
-                    />
-                  </div>
-
-                  <div className="p-6 md:p-8 pb-0">
-                    <div className="flex items-center justify-between gap-3 mb-3">
-                      <span className="text-[11px] uppercase tracking-[0.08em] text-[#fe6301] font-semibold">
-                        {p.number}
-                      </span>
-                      <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium">
-                        {p.stack}
+                    <span className="font-medium text-[var(--ink)]">{r.phase}</span>
+                    <div className="flex items-center gap-6 font-vante-mono">
+                      <span className="text-[var(--mid)]">{r.detected}</span>
+                      <span className="font-semibold text-[var(--ink)]">
+                        {r.coverage}%
                       </span>
                     </div>
-
-                    <h3 className="text-[22px] font-semibold tracking-[-0.03em] text-[#313131]">
-                      {p.title}
-                    </h3>
-                    {p.subtitle && (
-                      <p className="mt-1 text-[14px] font-medium text-[#5f5f5f]">
-                        {p.subtitle}
-                      </p>
-                    )}
-
-                    <p className="mt-3 text-[15px] leading-[1.6] text-[#5f5f5f]">
-                      {p.description}
-                    </p>
-
-                    <ul className="mt-4 space-y-1.5 text-[14px] text-[#5f5f5f]">
-                      {p.highlights.map((h) => (
-                        <li key={h} className="flex items-start gap-2">
-                          <span className="text-[#fe6301]">•</span>
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
+                ))}
+              </div>
+              <p className="text-[14px] leading-[1.55] text-[var(--mid)] mb-6">
+                {exploit2Detect.keyFinding}
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/security/exploit2detect"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] text-[var(--bg)] px-5 h-[38px] text-[12px] font-medium tracking-[0.06em] no-underline hover:opacity-85 transition-opacity"
+                >
+                  <span>FULL CASE STUDY</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </Link>
+                <a
+                  href={researchPublications[0].doiUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pill-border)] px-5 h-[38px] text-[12px] font-medium tracking-[0.06em] text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
+                >
+                  <span>ZENODO PAPER</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Research & Publications */}
+      <section
+        id="sec-research"
+        className="px-6 md:px-10 py-20 md:py-24 border-t border-[var(--line)]"
+      >
+        <div className="max-w-[1360px] mx-auto">
+          <div className="mb-10">
+            <p className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--mid)] mb-2">
+              RESEARCH &amp; PUBLICATIONS
+            </p>
+            <h2 className="text-[32px] md:text-[42px] font-normal tracking-[-0.04em] leading-[1.08] text-[var(--ink)]">
+              Exploring security through practical research.
+            </h2>
+          </div>
+
+          <div className="border-t border-[var(--line)] divide-y divide-[var(--line)]">
+            {researchPublications.map((pub) => (
+              <article
+                key={pub.number}
+                className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+              >
+                <div className="lg:col-span-3">
+                  <p className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink)] font-medium">
+                    {pub.number} · {pub.venue}
+                  </p>
+                  <p className="mt-1 text-[13px] text-[var(--mid)]">{pub.kind}</p>
                 </div>
 
-                <div className="mx-6 md:mx-8 my-6 pt-4 border-t border-[#e8e8e8] flex flex-wrap gap-2.5">
-                  <a
-                    href={p.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#d0d0d0] bg-white text-[#313131] px-4 py-2 text-[13px] font-medium no-underline hover:bg-[#f0f0f0] transition-colors"
-                  >
-                    {p.ctaLabel}
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                  {p.liveUrl && (
+                <div className="lg:col-span-6">
+                  <h3 className="text-[20px] font-normal tracking-[-0.02em] text-[var(--ink)] leading-[1.3] mb-2">
+                    {pub.title}
+                  </h3>
+                  <p className="text-[14px] leading-[1.6] text-[var(--mid)]">
+                    {pub.description}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-3 lg:text-right flex flex-col lg:items-end gap-2">
+                  <span className="font-vante-mono text-[12px] text-[var(--mid)]">
+                    {pub.doi ? `DOI: ${pub.doi}` : "Baseline 8/8 (100%)"}
+                  </span>
+                  {pub.doiUrl ? (
                     <a
-                      href={p.liveUrl}
+                      href={pub.doiUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#313131] text-white px-4 py-2 text-[13px] font-medium no-underline hover:opacity-90 transition-opacity"
+                      className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--ink)] no-underline hover:text-[var(--mid)]"
                     >
-                      Live Demo
-                      <ArrowUpRight size={14} aria-hidden="true" />
+                      READ PAPER <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
+                  ) : (
+                    <Link
+                      to="/security/exploit2detect"
+                      className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--ink)] no-underline hover:text-[var(--mid)]"
+                    >
+                      CASE STUDY <ArrowUpRight size={14} aria-hidden="true" />
+                    </Link>
                   )}
                 </div>
               </article>
@@ -231,238 +354,62 @@ export default function SecurityPage() {
         </div>
       </section>
 
-      {/* 06. RESEARCH & PUBLICATIONS */}
-      <SecurityResearchSection />
+      {/* 5. About */}
+      <VanteAboutSection
+        id="sec-about"
+        headline="I am Sagar, a Cybersecurity Analyst & Detection Engineer building defenses that actually work."
+        description="B.Tech Cyber Security undergraduate from Nepal focused on detection engineering, Wazuh SIEM validation, cloud security, and combining security engineering with intuitive UI/UX design."
+        secondaryLabel="Skills & Credentials"
+        secondaryHref="#sec-contact"
+      />
 
-      {/* 07. TECHNICAL SKILLS */}
-      <section id="sec-skills" className="py-14 md:py-20 border-b border-[#e8e8e8]">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium block mb-3">
-            Technical Skills
-          </span>
-          <h2 className="text-[26px] md:text-[32px] font-semibold tracking-[-0.04em] leading-[1.15] text-[#313131] mb-10">
-            My Security Toolkit
+      {/* 6. Recent Experience */}
+      <VanteExperienceSection id="sec-experience" items={secExperienceEntries} />
+
+      {/* 6. Photography, Rides & Food */}
+      <VanteGalleryAndFood />
+
+      {/* 7. Skills, Experience, Education, Certifications */}
+      <section
+        id="sec-contact"
+        className="px-6 md:px-10 py-20 md:py-24 border-t border-[var(--line)]"
+      >
+        <div className="max-w-[1360px] mx-auto">
+          <p className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--mid)] mb-2">
+            TOOLKIT &amp; CREDENTIALS
+          </p>
+          <h2 className="text-[32px] md:text-[44px] font-normal tracking-[-0.04em] text-[var(--ink)] mb-10">
+            Skills, experience &amp; certifications.
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {technicalSkills.map((group) => (
-              <div
-                key={group.category}
-                className="rounded-[22px] border border-[#e8e8e8] bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
-              >
-                <h3 className="text-[11px] uppercase tracking-[0.08em] text-[#fe6301] font-semibold mb-4">
-                  {group.category}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full border border-[#e8e8e8] bg-[#f7f7f7] px-3 py-1 text-[13px] font-medium text-[#313131]"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 08. EXPERIENCE */}
-      <section id="sec-experience" className="py-14 md:py-20 border-b border-[#e8e8e8]">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium block mb-3">
-            Experience
-          </span>
-          <h2 className="text-[26px] md:text-[32px] font-semibold tracking-[-0.04em] leading-[1.15] text-[#313131] mb-10">
-            Experience
-          </h2>
-
-          <div className="space-y-5">
-            {securityExperience.map((exp) => (
-              <div
-                key={`${exp.role}-${exp.org}`}
-                className={`rounded-[22px] border border-[#e8e8e8] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.06)] ${
-                  exp.primary ? "p-6 md:p-8" : "p-5"
-                }`}
-              >
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
-                  <h3
-                    className={`${
-                      exp.primary ? "text-[20px]" : "text-[16px]"
-                    } font-semibold tracking-[-0.02em] text-[#313131]`}
+          <div className="border-t border-[var(--line)] divide-y divide-[var(--line)]">
+            {securityAccordionItems.map((item, i) => {
+              const isOpen = openAcc === i;
+              return (
+                <div key={item.title} className="py-5">
+                  <button
+                    type="button"
+                    onClick={() => setOpenAcc(isOpen ? null : i)}
+                    className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-none p-0 text-[var(--ink)] cursor-pointer"
                   >
-                    {exp.role}{" "}
-                    <span className="text-[#fe6301]">· {exp.org}</span>
-                  </h3>
-                  <span className="text-[12px] font-medium text-[#6f6f6f]">
-                    {exp.period}
-                  </span>
-                </div>
-
-                <ul className="space-y-1.5 text-[14px] md:text-[15px] text-[#5f5f5f]">
-                  {exp.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2">
-                      <span className="text-[#fe6301]">•</span>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 09. EDUCATION & 10. CERTIFICATIONS */}
-      <section id="sec-education" className="py-14 md:py-20 border-b border-[#e8e8e8]">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-5">
-              <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium block mb-3">
-                Education
-              </span>
-              <div className="rounded-[22px] border border-[#e8e8e8] bg-white p-6 md:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-                <GraduationCap
-                  size={22}
-                  className="text-[#fe6301] mb-4"
-                  aria-hidden="true"
-                />
-                <h2 className="text-[22px] font-semibold tracking-[-0.03em] text-[#313131]">
-                  {securityEducation.degree} — {securityEducation.field}
-                </h2>
-                <p className="mt-1.5 text-[14px] font-medium text-[#313131]">
-                  {securityEducation.institution}
-                </p>
-                <p className="mt-1 text-[13px] text-[#5f5f5f]">
-                  {securityEducation.location} · {securityEducation.period}
-                </p>
-
-                <h3 className="mt-6 text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium mb-3">
-                  Relevant Coursework
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {securityEducation.coursework.map((c) => (
-                    <span
-                      key={c}
-                      className="rounded-full border border-[#e8e8e8] bg-[#f7f7f7] px-3 py-1 text-[12px] font-medium text-[#313131]"
-                    >
-                      {c}
+                    <span className="text-[18px] md:text-[22px] font-normal tracking-[-0.02em]">
+                      {item.title}
                     </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <span className="text-[11px] uppercase tracking-[0.08em] text-[#6f6f6f] font-medium block mb-3">
-                Certifications &amp; Training
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {securityCertifications.map((cert) => (
-                  <a
-                    key={cert.name}
-                    href={cert.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-[22px] border border-[#e8e8e8] bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] no-underline hover:-translate-y-0.5 transition-transform flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <Award
-                          size={16}
-                          className="text-[#fe6301]"
-                          aria-hidden="true"
-                        />
-                        <ArrowUpRight
-                          size={14}
-                          className="text-[#6f6f6f]"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <h3 className="text-[15px] font-semibold text-[#313131] leading-snug">
-                        {cert.name}
-                      </h3>
-                    </div>
-                    <p className="mt-3 text-[12px] text-[#5f5f5f]">
-                      {cert.issuer} · {cert.date}
+                    <span className="text-[var(--mid)]">
+                      {isOpen ? <Minus size={18} /> : <Plus size={18} />}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <p className="mt-3 text-[15px] leading-[1.6] text-[var(--mid)] max-w-[75ch]">
+                      {item.detail}
                     </p>
-                  </a>
-                ))}
-              </div>
-            </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
-
-      {/* 11. CONTACT SECTION */}
-      <section id="sec-contact" className="py-14 md:py-20">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="rounded-[22px] border border-[#e8e8e8] bg-white p-8 md:p-12 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-            <span className="text-[11px] uppercase tracking-[0.08em] text-[#fe6301] font-semibold block mb-3">
-              Contact
-            </span>
-            <h2 className="text-[26px] md:text-[36px] font-semibold tracking-[-0.04em] text-[#313131] mb-4">
-              Let&apos;s build more secure systems.
-            </h2>
-            <p className="text-[16px] leading-[1.65] text-[#5f5f5f] max-w-[60ch] mb-8">
-              I&apos;m currently open to opportunities in cybersecurity, SOC operations,
-              detection engineering, and cloud security. If you&apos;re hiring, working
-              on security research, or interested in collaborating, feel free to reach
-              out.
-            </p>
-
-            <div className="flex flex-wrap gap-8 mb-8 text-[14px]">
-              <div>
-                <span className="text-[#6f6f6f] block text-[11px] uppercase tracking-[0.08em] font-medium mb-1">
-                  Email
-                </span>
-                <a
-                  href="mailto:sagar.sah.design@gmail.com"
-                  className="text-[#313131] font-medium hover:text-[#fe6301] no-underline"
-                >
-                  sagar.sah.design@gmail.com
-                </a>
-              </div>
-              <div>
-                <span className="text-[#6f6f6f] block text-[11px] uppercase tracking-[0.08em] font-medium mb-1">
-                  Location
-                </span>
-                <span className="text-[#313131] font-medium">Bengaluru, India</span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="mailto:sagar.sah.design@gmail.com"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#313131] text-white px-6 py-3 text-[14px] font-medium no-underline hover:opacity-90 transition-opacity"
-              >
-                Get in Touch
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/sagar-shah-389980319/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#d0d0d0] bg-white text-[#313131] px-6 py-3 text-[14px] font-medium no-underline hover:bg-[#f0f0f0] transition-colors"
-              >
-                LinkedIn
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-              <a
-                href="https://github.com/sagarsahdesign-a11y"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#d0d0d0] bg-white text-[#313131] px-6 py-3 text-[14px] font-medium no-underline hover:bg-[#f0f0f0] transition-colors"
-              >
-                GitHub
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    </div>
   );
 }

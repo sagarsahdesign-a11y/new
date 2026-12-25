@@ -1,96 +1,128 @@
-import { useRef } from "react";
-import { motion, useInView } from "motion/react";
-import svgPaths from "../../../imports/svg-17p0nvqqsx";
+import { Link, useLocation } from "react-router";
+import { RESUME_URL } from "../../../data/securityPortfolio";
 
 export function SagarFooter() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-
-  const contacts = [
-    {
-      icon: (
-        <svg width="20" height="16" viewBox="0 0 22 16.96" fill="none">
-          <path d={svgPaths.p2bc43d00} fill="#525252" fillOpacity="0.85" />
-        </svg>
-      ),
-      label: "sagar.sah.design@gmail.com",
-      href: "mailto:sagar.sah.design@gmail.com",
-    },
-    {
-      icon: (
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-          <path d={svgPaths.p3c621200} fill="#525252" fillOpacity="0.85" />
-        </svg>
-      ),
-      label: "+91 74162 92404",
-      href: "tel:+917416292404",
-    },
-    {
-      icon: (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" stroke="#525252" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <circle cx="4" cy="4" r="2" stroke="#525252" strokeWidth="1.5" fill="none" />
-        </svg>
-      ),
-      label: "Linkedin",
-      href: "https://www.linkedin.com/in/sagar-shah-389980319/",
-    },
-    {
-      icon: (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <rect x="2" y="2" width="20" height="20" rx="5" stroke="#525252" strokeWidth="1.5" fill="none" />
-          <circle cx="12" cy="12" r="4" stroke="#525252" strokeWidth="1.5" fill="none" />
-          <circle cx="17.5" cy="6.5" r="1" fill="#525252" />
-        </svg>
-      ),
-      label: "Instagram",
-      href: "https://www.instagram.com/sagaruiux.1/",
-    },
-  ];
+  const { pathname } = useLocation();
+  const isSecurity = pathname.startsWith("/security");
 
   return (
-    <footer className="py-10 px-8 bg-[#f7f7f7] border-t border-[#e8e8e8]">
-      <div className="max-w-[1400px] mx-auto">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4"
-        >
-          {contacts.map((c, i) => (
-            <motion.a
-              key={i}
-              href={c.href}
-              target={c.href.startsWith("http") ? "_blank" : undefined}
-              rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              initial={{ opacity: 0, y: 10 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-2 px-5 py-2.5 bg-white border border-[#e8e8e8] rounded-full"
-              style={{ boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}
-            >
-              {c.icon}
-              <span
-                className="text-[14px] text-[#525252] font-medium tracking-[-0.4px]"
-                style={{ fontFamily: "'DM Sans', sans-serif" }}
-              >
-                {c.label}
-              </span>
-            </motion.a>
-          ))}
-        </motion.div>
+    <footer className="bg-[var(--bg)] text-[var(--ink)] border-t border-[var(--line)] pt-20 md:pt-28 pb-6 px-4 sm:px-8 transition-colors duration-300 overflow-hidden">
+      <div className="max-w-[1440px] mx-auto">
+        {/* Top Row: Left CTA Heading + Pills, Right Social Links */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-12 pb-16 md:pb-24">
+          <div>
+            <h2 className="text-[40px] sm:text-[56px] md:text-[68px] font-normal tracking-[-0.04em] leading-[0.98] text-[var(--ink)]">
+              <span className="block">Let&apos;s build</span>
+              <span className="block">something real</span>
+            </h2>
 
-        {/* Divider */}
-        <div className="border-t border-[#e8e8e8] mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-[13px] text-[#8b8b8b]" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-            © 2025 Sagar Shah · All rights reserved
-          </p>
-          <p className="text-[13px] text-[#8b8b8b]" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-            UI/UX Designer · B.Tech @ JNTUK
-          </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--pill-border)] px-5 h-[38px] text-[11px] font-vante-mono uppercase tracking-[0.06em] text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
+              >
+                <span>VIEW RESUME</span>
+                <span aria-hidden="true">→</span>
+              </a>
+
+              <a
+                href="mailto:sagar.sah.design@gmail.com"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--pill-border)] px-5 h-[38px] text-[11px] font-vante-mono uppercase tracking-[0.06em] text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
+              >
+                <span>DROP AN EMAIL</span>
+                <span aria-hidden="true">@</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="flex gap-14 md:pr-6">
+            <ul className="space-y-1.5 text-[18px] md:text-[20px] font-normal tracking-[-0.02em] list-none p-0 m-0">
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/sagar-kumar-sah/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--ink)] no-underline hover:text-[var(--mid)] transition-colors"
+                >
+                  Linkedin
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/sagarsahdesign-a11y"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--ink)] no-underline hover:text-[var(--mid)] transition-colors"
+                >
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.behance.net/sagarsahdesign"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--ink)] no-underline hover:text-[var(--mid)] transition-colors"
+                >
+                  Behance
+                </a>
+              </li>
+            </ul>
+
+            <ul className="space-y-1.5 text-[18px] md:text-[20px] font-normal tracking-[-0.02em] list-none p-0 m-0">
+              <li>
+                <Link
+                  to="/"
+                  className={`no-underline transition-colors ${
+                    !isSecurity ? "text-[var(--ink)]" : "text-[var(--mid)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  UI/UX
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/security"
+                  className={`no-underline transition-colors ${
+                    isSecurity ? "text-[var(--ink)]" : "text-[var(--mid)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  Security
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/security/exploit2detect"
+                  className="text-[var(--mid)] no-underline hover:text-[var(--ink)] transition-colors"
+                >
+                  Exploit2Detect
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Giant Full-Width Wordmark */}
+        <div
+          aria-hidden="true"
+          className="w-full select-none font-extrabold uppercase tracking-[-0.055em] leading-[0.82] text-[var(--ink)] text-center whitespace-nowrap py-2"
+          style={{ fontSize: "clamp(72px, 21.5vw, 320px)" }}
+        >
+          SAGAR&apos;
+        </div>
+
+        {/* Bottom Micro-Bar */}
+        <div className="mt-6 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] font-vante-mono text-[var(--mid)]">
+          <span>©2026 — Sagar Kumar Sah</span>
+          <span>UI/UX Design &amp; Detection Engineering</span>
+          <div className="flex items-center gap-4">
+            <span>Bengaluru, India</span>
+            <span className="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold bg-[var(--ink)] text-[var(--bg)] leading-none">
+              IN
+            </span>
+          </div>
         </div>
       </div>
     </footer>

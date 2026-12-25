@@ -8,36 +8,14 @@ import {
   useNavigationType,
 } from 'react-router';
 import { SagarNav } from './components/sagar/SagarNav';
-import { SagarHero } from './components/sagar/SagarHero';
-import { SagarProjects } from './components/sagar/SagarProjects';
-import { SagarExperience } from './components/sagar/SagarExperience';
-import { SagarLifeOutside } from './components/sagar/SagarLifeOutside';
-import { SagarPlayground } from './components/sagar/SagarPlayground';
-import { SagarConstellation } from './components/sagar/SagarConstellation';
-import { SagarFigMint } from './components/sagar/SagarFigMint';
-import { SagarAbout } from './components/sagar/SagarAbout';
-import { SagarTestimonials } from './components/sagar/SagarTestimonials';
 import { SagarFooter } from './components/sagar/SagarFooter';
+import { ColumnCurtainPreloader } from './components/vante/ColumnCurtainPreloader';
+import { CursorDotTrail } from './components/vante/CursorDotTrail';
+import UiUxHomePage from './pages/UiUxHomePage';
+import SecurityPage from './pages/SecurityPage';
 
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'));
-const SecurityPage = lazy(() => import('./pages/SecurityPage'));
 const Exploit2DetectPage = lazy(() => import('./pages/Exploit2DetectPage'));
-
-function HomePage() {
-  return (
-    <>
-      <SagarHero />
-      <SagarProjects />
-      <SagarExperience />
-      <SagarLifeOutside />
-      <SagarPlayground />
-      <SagarConstellation />
-      <SagarFigMint />
-      <SagarAbout />
-      <SagarTestimonials />
-    </>
-  );
-}
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -76,30 +54,25 @@ function ScrollManager() {
 export default function App() {
   return (
     <BrowserRouter>
+      <ColumnCurtainPreloader />
+      <CursorDotTrail />
       <ScrollManager />
       <SagarNav />
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<UiUxHomePage />} />
         <Route
           path="/work/:slug"
           element={
-            <Suspense fallback={<div className="min-h-screen bg-[#f7f7f7]" />}>
+            <Suspense fallback={<div className="min-h-screen bg-[#F5F4F1]" />}>
               <CaseStudyPage />
             </Suspense>
           }
         />
-        <Route
-          path="/security"
-          element={
-            <Suspense fallback={<div className="min-h-screen bg-[#f7f7f7]" />}>
-              <SecurityPage />
-            </Suspense>
-          }
-        />
+        <Route path="/security" element={<SecurityPage />} />
         <Route
           path="/security/exploit2detect"
           element={
-            <Suspense fallback={<div className="min-h-screen bg-[#f7f7f7]" />}>
+            <Suspense fallback={<div className="min-h-screen bg-[#F5F4F1]" />}>
               <Exploit2DetectPage />
             </Suspense>
           }
