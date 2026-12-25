@@ -42,7 +42,7 @@ body {
 
 /* ── Vante Scroll Hero Styles (verbatim) ── */
 #track {
-  height: 900vh;
+  height: 420vh;
 }
 
 .stage {
@@ -332,25 +332,100 @@ body {
 }
 
 @media (max-width: 760px) {
-  .top { left: 14px; right: 14px; top: 14px; }
-  .logo { font-size: 15px; gap: 6px; }
-  .logo svg { width: 18px; height: 15px; }
-  .acts { gap: 5px; }
-  .acts > button:first-child { transform: scale(0.84); transform-origin: right center; margin-right: -6px; }
-  .acts a[href^="mailto:"] { display: none; }
-  .acts a, .acts button.vante-pill { height: 28px; padding: 0 10px; font-size: 10px; gap: 6px; letter-spacing: .04em; }
-  .hl { font-size: clamp(32px, 10.5vw, 56px); }
-  #l1 { top: calc(50% - 1.6em); }
-  #l2 { top: calc(50% + .6em); }
-  #l1 span { margin-right: 0; }
-  #l2 span { margin-left: 0; }
-  #cap { width: min(82vw, 22em); font-size: 10px; }
-  .bot { left: 14px; right: 14px; bottom: 16px; grid-template-columns: 1fr auto; gap: 10px; }
-  .bot .mid { display: none; }
-  #hint, #pager { display: none; }
-  .bot p { max-width: 17em; font-size: 11px; }
-  .bot .r { font-size: 10px; gap: 8px; }
-  .bot .r:after { width: 14px; }
+  .top {
+    left: 14px;
+    right: 14px;
+    top: 14px;
+  }
+
+  .logo {
+    font-size: 15px;
+    gap: 6px;
+  }
+
+  .logo svg {
+    width: 18px;
+    height: 15px;
+  }
+
+  .acts {
+    gap: 5px;
+  }
+
+  .acts>button:first-child {
+    transform: scale(0.84);
+    transform-origin: right center;
+    margin-right: -6px;
+  }
+
+  .acts a[href^="mailto:"] {
+    display: none;
+  }
+
+  .acts a,
+  .acts button.vante-pill {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 10px;
+    gap: 6px;
+    letter-spacing: .04em;
+  }
+
+  .hl {
+    font-size: clamp(32px, 10.5vw, 56px);
+  }
+
+  #l1 {
+    top: calc(50% - 1.6em);
+  }
+
+  #l2 {
+    top: calc(50% + .6em);
+  }
+
+  #l1 span {
+    margin-right: 0;
+  }
+
+  #l2 span {
+    margin-left: 0;
+  }
+
+  #cap {
+    width: min(82vw, 22em);
+    font-size: 10px;
+  }
+
+  .bot {
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .bot .mid {
+    display: none;
+  }
+
+  #hint,
+  #pager {
+    display: none;
+  }
+
+  .bot p {
+    max-width: 17em;
+    font-size: 11px;
+  }
+
+  .bot .r {
+    font-size: 10px;
+    gap: 8px;
+  }
+
+  .bot .r:after {
+    width: 14px;
+  }
 }
 
 .font-vante-mono {

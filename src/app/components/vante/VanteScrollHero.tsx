@@ -329,7 +329,7 @@ void main(){
       }
 
       const RIB_A = 0.02;
-      const RIB_B = 0.63;
+      const RIB_B = 0.68;
 
       function renderScene() {
         const pp = p;
@@ -350,7 +350,7 @@ void main(){
         }
 
         if (ruleRef.current) {
-          ruleRef.current.style.transform = `scaleX(${ease(span(pp, 0.72, 0.86))})`;
+          ruleRef.current.style.transform = `scaleX(${ease(span(pp, 0.76, 0.90))})`;
           ruleRef.current.style.top = '50%';
         }
 
