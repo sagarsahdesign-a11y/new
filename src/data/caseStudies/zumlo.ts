@@ -5,7 +5,7 @@ export const zumloCaseStudy: CaseStudyData = {
   accent: "#043A4E",
   seoTitle: "Zumlo 2.0 Case Study — Sagar Shah",
   seoDescription:
-    "A calmer way to check in with yourself — mood, stress and daily activity in one app.",
+    "A calmer way to check in with yourself: mood, stress and daily activity in one app.",
   hero: {
     title: "Zumlo 2.0",
     meta: "MOBILE APP · UI/UX · WELLNESS · 2025",
@@ -23,7 +23,7 @@ export const zumloCaseStudy: CaseStudyData = {
   },
   overview: {
     paragraphs: [
-      "A calmer way to check in with yourself — mood, stress and daily activity in one app.",
+      "A calmer way to check in with yourself: mood, stress and daily activity in one app.",
       "The app turns an emotional check-in into a few playful taps: pick a mood, slide your stress, move on with your day.",
     ],
     myRole: ["Product Design", "UI/UX Design", "Design System"],
@@ -57,7 +57,7 @@ export const zumloCaseStudy: CaseStudyData = {
       number: "03",
       title: "Daily activity",
       description:
-        "Calories, steps and workouts collapse into cards — one open at a time.",
+        "Calories, steps and workouts collapse into cards, with one open at a time.",
       image: {
         src: "/work/zumlo/composites/daily-activity.png",
         alt: "Daily activity menu with expandable calories and walking step counter cards",

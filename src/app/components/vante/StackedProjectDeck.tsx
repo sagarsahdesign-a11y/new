@@ -208,7 +208,7 @@ export function StackedProjectDeck({
         <div className="max-w-[1360px] w-full mx-auto pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[var(--line)]">
           <div className="flex items-center gap-3">
             <span className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--mid)]">
-              STACK {current.number} — {count < 10 ? `0${count}` : count}
+              STACK {current.number} / {count < 10 ? `0${count}` : count}
             </span>
             <span className="text-[var(--line)]">|</span>
             <span className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--mid)]">

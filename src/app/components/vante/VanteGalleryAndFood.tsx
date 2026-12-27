@@ -123,7 +123,7 @@ export function VanteGalleryAndFood() {
 
         <div className="max-w-[1360px] mx-auto px-6 md:px-10 mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-vante-mono text-[11px] uppercase tracking-[0.12em] text-[var(--mid)]">
           <span>NEPAL · BHUTAN · INDIA</span>
-          <span>OFF-SCREEN FRAMES — RIDES &amp; STREETS</span>
+          <span>OFF-SCREEN FRAMES · RIDES &amp; STREETS</span>
         </div>
       </section>
 

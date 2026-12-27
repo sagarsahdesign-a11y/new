@@ -86,7 +86,7 @@ const uiuxExperience: ExperienceEntry[] = [
     date: "June 2026 – July 2026",
     employmentType: "Internship",
     description:
-      "Built security tooling and hardened authentication workflows during my internship—experience that directly shapes how I design for user privacy, trust, and secure product experiences.",
+      "Built security tooling and hardened authentication workflows during my internship, an experience that directly shapes how I design for user privacy, trust, and secure product experiences.",
     contributions: [
       "Developed a password strength analysis tool and vulnerability assessment application.",
       "Developed a phishing email detection model using Scikit-learn.",
@@ -108,14 +108,14 @@ const uiuxStackItems: StackProjectItem[] = projects.map((p, idx) => ({
 }));
 
 const uiuxRibbonItems: VanteCardItem[] = [
-  { title: "Materia — Interior Architecture", src: "/ribbon/ribbon-1.jpg", kind: "image" },
-  { title: "Velo — Borderless Payments", src: "/ribbon/ribbon-2.jpg", kind: "image" },
-  { title: "Orva — Casa Brisa, Mallorca", src: "/ribbon/ribbon-3.jpg", kind: "image" },
+  { title: "Materia · Interior Architecture", src: "/ribbon/ribbon-1.jpg", kind: "image" },
+  { title: "Velo · Borderless Payments", src: "/ribbon/ribbon-2.jpg", kind: "image" },
+  { title: "Orva · Casa Brisa, Mallorca", src: "/ribbon/ribbon-3.jpg", kind: "image" },
   { title: "Mood & Wellness Tracker", src: "/ribbon/ribbon-4.jpg", kind: "image", to: "/work/zumlo" },
-  { title: "Velune — Beauty Editorial", src: "/ribbon/ribbon-5.jpg", kind: "image" },
-  { title: "Formpick — Design Directory", src: "/ribbon/ribbon-6.jpg", kind: "image" },
-  { title: "UI Folio — Dolomites Concept", src: "/ribbon/ribbon-7.jpg", kind: "image" },
-  { title: "ZenTrade — Trading App", src: "/ribbon/ribbon-8.jpg", kind: "image", to: projects[0].caseStudy },
+  { title: "Velune · Beauty Editorial", src: "/ribbon/ribbon-5.jpg", kind: "image" },
+  { title: "Formpick · Design Directory", src: "/ribbon/ribbon-6.jpg", kind: "image" },
+  { title: "UI Folio · Dolomites Concept", src: "/ribbon/ribbon-7.jpg", kind: "image" },
+  { title: "ZenTrade · Trading App", src: "/ribbon/ribbon-8.jpg", kind: "image", to: projects[0].caseStudy },
 ];
 
 const needItems = [

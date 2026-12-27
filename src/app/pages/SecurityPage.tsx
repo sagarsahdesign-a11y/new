@@ -19,6 +19,7 @@ import { VanteGalleryAndFood } from "../components/vante/VanteGalleryAndFood";
 import { StackedProjectDeck, type StackProjectItem } from "../components/vante/StackedProjectDeck";
 import { VanteAboutSection } from "../components/vante/VanteAboutSection";
 import { VanteExperienceSection, type ExperienceEntry } from "../components/vante/VanteExperienceSection";
+import { RealWorldIncidentSection } from "../components/security/RealWorldIncidentSection";
 
 const secExperienceEntries: ExperienceEntry[] = [
   {
@@ -98,7 +99,7 @@ const secExperienceEntries: ExperienceEntry[] = [
     date: "June 2026 – July 2026",
     employmentType: "Internship",
     description:
-      "Built security tooling and hardened authentication workflows during my internship—experience that directly shapes how I design for user privacy, trust, and secure product experiences.",
+      "Built security tooling and hardened authentication workflows during my internship, an experience that directly shapes how I design for user privacy, trust, and secure product experiences.",
     contributions: [
       "Developed a password strength analysis tool and vulnerability assessment application.",
       "Developed a phishing email detection model using Scikit-learn.",
@@ -143,7 +144,7 @@ const securityRibbonItems: VanteCardItem[] = [
     href: p.liveUrl ?? p.repoUrl,
   })),
   {
-    title: "SessionTrace — Coming Soon",
+    title: "SessionTrace (Coming Soon)",
     src: "/ribbon/sessiontrace.jpg",
     kind: "image",
   },
@@ -155,7 +156,7 @@ const securityAccordionItems = [
     detail: g.items.join(" · "),
   })),
   ...securityExperience.map((e) => ({
-    title: `${e.role} — ${e.org} (${e.period})`,
+    title: `${e.role} at ${e.org} (${e.period})`,
     detail: e.bullets.join(" "),
   })),
   {
@@ -292,6 +293,9 @@ export default function SecurityPage() {
           </div>
         </div>
       </section>
+
+      {/* 3.5 Real-World Incident Analysis */}
+      <RealWorldIncidentSection />
 
       {/* 4. Research & Publications */}
       <section

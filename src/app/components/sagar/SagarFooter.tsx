@@ -124,7 +124,7 @@ export function SagarFooter() {
 
         {/* Bottom Micro-Bar */}
         <div className="mt-6 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] font-vante-mono text-[var(--mid)]">
-          <span>©2026 — Sagar Kumar Sah</span>
+          <span>©2026 · Sagar Kumar Sah</span>
           <span>UI/UX Design &amp; Detection Engineering</span>
           <div className="flex items-center gap-4">
             <span>Bengaluru, India</span>

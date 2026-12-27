@@ -134,7 +134,7 @@ function ExperienceDetailPanel({
                   aria-hidden="true"
                   className="font-vante-mono text-[11px] text-[var(--mid)] mt-1 shrink-0"
                 >
-                  —
+                  •
                 </span>
                 <span>{point}</span>
               </li>
@@ -441,7 +441,7 @@ export function VanteExperienceSection({
                             aria-hidden="true"
                             className="font-vante-mono text-[11px] text-[var(--mid)] mt-1 shrink-0"
                           >
-                            —
+                            •
                           </span>
                           <span>{point}</span>
                         </li>

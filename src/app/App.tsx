@@ -16,6 +16,8 @@ import SecurityPage from './pages/SecurityPage';
 
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'));
 const Exploit2DetectPage = lazy(() => import('./pages/Exploit2DetectPage'));
+const SecurityCaseStudiesPage = lazy(() => import('./pages/SecurityCaseStudiesPage'));
+const SecurityCaseStudyPage = lazy(() => import('./pages/SecurityCaseStudyPage'));
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -74,6 +76,22 @@ export default function App() {
           element={
             <Suspense fallback={<div className="min-h-screen bg-[#F5F4F1]" />}>
               <Exploit2DetectPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/security/case-studies"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-[var(--bg)]" />}>
+              <SecurityCaseStudiesPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/security/case-studies/:slug"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-[var(--bg)]" />}>
+              <SecurityCaseStudyPage />
             </Suspense>
           }
         />
