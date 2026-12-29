@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { TravelGalleryStack } from "./TravelGalleryStack";
 import imgFood1 from "figma:asset/4875d2e7eace8935728c8128fe0300301e18efbf.png";
 import imgFood2 from "figma:asset/ad57675cce8614b44d61408bb1d546ead2f05e52.png";
 import imgFood3 from "figma:asset/1425c6c587a9f1a9a59917b6089716e183ea714f.png";
@@ -49,11 +50,8 @@ export const SAGAR_GALLERY_PHOTOS = [
 ];
 
 export function VanteGalleryAndFood() {
-  const [paused, setPaused] = useState(false);
   const [foodPaused, setFoodPaused] = useState(false);
-  const [travelInView, setTravelInView] = useState(true);
   const [foodInView, setFoodInView] = useState(true);
-  const travelRef = useRef<HTMLElement | null>(null);
   const foodRef = useRef<HTMLElement | null>(null);
 
   const reducedMotion =
@@ -65,13 +63,11 @@ export function VanteGalleryAndFood() {
     const obs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.target === travelRef.current) setTravelInView(entry.isIntersecting);
           if (entry.target === foodRef.current) setFoodInView(entry.isIntersecting);
         }
       },
       { threshold: 0.05 }
     );
-    if (travelRef.current) obs.observe(travelRef.current);
     if (foodRef.current) obs.observe(foodRef.current);
     return () => obs.disconnect();
   }, []);
@@ -88,40 +84,14 @@ export function VanteGalleryAndFood() {
 
   return (
     <>
-      {/* Pure Rounded-Card Travel Photo Strip */}
+      {/* Interactive Framer-Style Travel Gallery Stack */}
       <section
-        ref={travelRef}
-        aria-label="Travel photography strip"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onTouchStart={() => setPaused(true)}
-        onTouchEnd={() => setPaused(false)}
-        className="w-full py-14 sm:py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none touch-pan-y transition-colors duration-300"
+        aria-label="Travel photography gallery stack"
+        className="w-full py-14 sm:py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none transition-colors duration-300"
       >
-        <div
-          className="flex gap-3 sm:gap-4 w-max will-change-transform"
-          style={{
-            animation: reducedMotion ? "none" : "scrollL 75s linear infinite",
-            animationPlayState: paused || !travelInView ? "paused" : "running",
-          }}
-        >
-          {[...SAGAR_GALLERY_PHOTOS, ...SAGAR_GALLERY_PHOTOS].map((photo, idx) => (
-            <div
-              key={`${photo.src}-${idx}`}
-              className="w-[210px] sm:w-[310px] md:w-[340px] aspect-[4/4.4] shrink-0 rounded-[16px] sm:rounded-[18px] overflow-hidden bg-[var(--surface-2)]"
-            >
-              <img
-                src={photo.src}
-                alt={`${photo.title} — ${photo.location}`}
-                loading="lazy"
-                draggable={false}
-                className="w-full h-full object-cover block"
-              />
-            </div>
-          ))}
-        </div>
+        <TravelGalleryStack photos={SAGAR_GALLERY_PHOTOS} />
 
-        <div className="max-w-[1360px] mx-auto px-6 md:px-10 mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-vante-mono text-[11px] uppercase tracking-[0.12em] text-[var(--mid)]">
+        <div className="max-w-[1360px] mx-auto px-6 md:px-10 mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 font-vante-mono text-[11px] uppercase tracking-[0.12em] text-[var(--mid)]">
           <span>NEPAL · BHUTAN · INDIA</span>
           <span>OFF-SCREEN FRAMES · RIDES &amp; STREETS</span>
         </div>
