@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { LiquidThemeToggle } from './LiquidThemeToggle';
 import { EyeFollowButton } from './EyeFollowButton';
+import { HamburgerMenuIcon } from './HamburgerMenuIcon';
 
 const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
@@ -24,6 +25,7 @@ interface VanteScrollHeroProps {
   hintText?: string;
   switchLabel: string;
   switchTo: string;
+  menuOpen?: boolean;
   onMenuClick?: () => void;
 }
 
@@ -38,6 +40,7 @@ export function VanteScrollHero({
   hintText = 'SCROLL TO EXPLORE',
   switchLabel,
   switchTo,
+  menuOpen = false,
   onMenuClick,
 }: VanteScrollHeroProps) {
   const navigate = useNavigate();
@@ -505,7 +508,7 @@ void main(){
             />
             <button type="button" className="vante-pill" onClick={onMenuClick}>
               MENU
-              <b />
+              <HamburgerMenuIcon isOpen={menuOpen} size={16} strokeWidth={2.5} />
             </button>
           </nav>
         </header>

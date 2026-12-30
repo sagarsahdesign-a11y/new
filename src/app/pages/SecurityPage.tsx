@@ -198,6 +198,7 @@ export default function SecurityPage() {
         hintText="SCROLL TO EXPLORE"
         switchLabel="UI/UX DESIGN"
         switchTo="/"
+        menuOpen={menuOpen}
         onMenuClick={() => setMenuOpen(true)}
       />
 

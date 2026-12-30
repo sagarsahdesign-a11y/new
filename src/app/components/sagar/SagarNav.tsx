@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { LiquidThemeToggle } from "../vante/LiquidThemeToggle";
 import { EyeFollowButton } from "../vante/EyeFollowButton";
 import { VanteMenuOverlay } from "../vante/VanteMenuOverlay";
+import { HamburgerMenuIcon } from "../vante/HamburgerMenuIcon";
 
 export function SagarNav() {
   const { scrollYProgress } = useScroll();
@@ -90,10 +91,7 @@ export function SagarNav() {
               className="inline-flex items-center gap-2 rounded-full border border-[var(--pill-border)] text-[var(--ink)] bg-transparent px-3 sm:px-4 h-[32px] text-[10.5px] sm:text-[12px] font-medium tracking-[0.06em] cursor-pointer hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors whitespace-nowrap"
             >
               <span>MENU</span>
-              <span
-                aria-hidden="true"
-                className="block w-[13px] h-[7px] border-t border-b border-current"
-              />
+              <HamburgerMenuIcon isOpen={menuOpen} size={16} strokeWidth={2.5} />
             </button>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { VanteGalleryAndFood } from "../components/vante/VanteGalleryAndFood";
 import { StackedProjectDeck, type StackProjectItem } from "../components/vante/StackedProjectDeck";
 import { VanteAboutSection } from "../components/vante/VanteAboutSection";
 import { VanteExperienceSection, type ExperienceEntry } from "../components/vante/VanteExperienceSection";
+import { WorkShowcaseSection } from "../components/vante/WorkShowcaseSection";
 
 const uiuxExperience: ExperienceEntry[] = [
   {
@@ -170,6 +171,7 @@ export default function UiUxHomePage() {
         hintText="SCROLL TO EXPLORE"
         switchLabel="CYBER SECURITY"
         switchTo="/security"
+        menuOpen={menuOpen}
         onMenuClick={() => setMenuOpen(true)}
       />
 
@@ -177,6 +179,7 @@ export default function UiUxHomePage() {
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         links={[
+          { label: "Work Showcase", id: "showcase" },
           { label: "Case Studies", id: "projects" },
           { label: "About Sagar", id: "about" },
           { label: "Capabilities", id: "contact" },
@@ -185,7 +188,10 @@ export default function UiUxHomePage() {
         switchTo="/security"
       />
 
-      {/* 2. Selected UI/UX Case Studies (Stacked Wallet Deck) */}
+      {/* 2. Full-Screen Work Showcase Reel */}
+      <WorkShowcaseSection id="showcase" />
+
+      {/* 3. Selected UI/UX Case Studies (Stacked Wallet Deck) */}
       <StackedProjectDeck
         id="projects"
         eyebrow="SELECTED WORK / 2024 – 2026"

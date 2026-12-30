@@ -11,6 +11,7 @@ import { SagarNav } from './components/sagar/SagarNav';
 import { SagarFooter } from './components/sagar/SagarFooter';
 import { ColumnCurtainPreloader } from './components/vante/ColumnCurtainPreloader';
 import { CursorDotTrail } from './components/vante/CursorDotTrail';
+import { DrawingCanvasSection } from './components/vante/DrawingCanvasSection';
 import UiUxHomePage from './pages/UiUxHomePage';
 import SecurityPage from './pages/SecurityPage';
 
@@ -97,6 +98,7 @@ export default function App() {
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <DrawingCanvasSection />
       <SagarFooter />
     </BrowserRouter>
   );
