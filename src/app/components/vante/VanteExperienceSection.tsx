@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Plus, X } from "lucide-react";
+import { ArrowUpRight, Minus, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { RESUME_URL, UIUX_RESUME_URL } from "../../../data/securityPortfolio";
 import { ConclaveText } from "./ConclaveText";
@@ -227,11 +227,10 @@ function BentoExperienceColumn({
       type="button"
       onClick={onSelect}
       aria-expanded={isSelected}
-      className={`flex-1 w-full text-left rounded-[16px] bg-[var(--surface)] border transition-colors p-5 sm:p-6 flex flex-col justify-between gap-8 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] ${
-        isSelected
+      className={`flex-1 w-full text-left rounded-[16px] bg-[var(--surface)] border transition-colors p-5 sm:p-6 flex flex-col justify-between gap-8 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] ${isSelected
           ? "border-[var(--ink)]"
           : "border-[var(--line)] hover:border-[var(--ink)]/40"
-      }`}
+        }`}
     >
       <div className="flex items-center justify-between gap-3">
         {/* Five minimal status dots matching the reference aesthetic */}
@@ -239,17 +238,15 @@ function BentoExperienceColumn({
           {Array.from({ length: 5 }).map((_, dotIdx) => (
             <span
               key={dotIdx}
-              className={`w-1.5 h-1.5 rounded-full ${
-                dotIdx <= index + 1 ? "bg-[var(--ink)]" : "bg-[var(--line)]"
-              }`}
+              className={`w-1.5 h-1.5 rounded-full ${dotIdx <= index + 1 ? "bg-[var(--ink)]" : "bg-[var(--line)]"
+                }`}
             />
           ))}
         </span>
 
         <span
-          className={`w-7 h-7 rounded-full border border-[var(--line)] inline-flex items-center justify-center text-[var(--mid)] transition-transform duration-200 ${
-            isSelected ? "rotate-45 text-[var(--ink)] border-[var(--ink)]" : ""
-          }`}
+          className={`w-7 h-7 rounded-full border border-[var(--line)] inline-flex items-center justify-center text-[var(--mid)] transition-transform duration-200 ${isSelected ? "rotate-45 text-[var(--ink)] border-[var(--ink)]" : ""
+            }`}
         >
           <Plus size={13} aria-hidden="true" />
         </span>
@@ -349,8 +346,147 @@ export function VanteExperienceSection({
           </div>
         </div>
 
-        {/* 4-Column Fabrica-style Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
+        {/* Mobile Compact Accordion (< md): clean 1-col layout with inline expansion */}
+        <div className="md:hidden flex flex-col gap-2.5">
+          {/* Compact Mobile Overview + Resume Card */}
+          <div className="rounded-[16px] bg-[var(--surface)] border border-[var(--line)] p-5 flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-baseline gap-0.5">
+                <span className="text-[36px] font-normal tracking-[-0.04em] leading-none text-[var(--ink)]">
+                  0{items.length}
+                </span>
+                <span className="text-[13px] text-[var(--mid)]">/roles</span>
+              </div>
+              <div className="flex items-center -space-x-2">
+                {items.map((item) => (
+                  <CompanyAvatar key={item.number} item={item} size="sm" />
+                ))}
+              </div>
+            </div>
+            <p className="text-[13.5px] leading-[1.5] text-[var(--mid)]">
+              Product design, AI workflows &amp; security — building interfaces that actually work.
+            </p>
+            <a
+              href={resumeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full h-[44px] rounded-full bg-[var(--ink)] text-[var(--bg)] inline-flex items-center justify-center gap-2 text-[13px] font-medium no-underline"
+            >
+              <span>Download Resume</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+
+          {/* Mobile Experience Items (expands inline directly beneath its card) */}
+          {items.map((item, idx) => {
+            const isOpen = selectedIndex === idx;
+            return (
+              <div
+                key={item.number}
+                className={`rounded-[16px] bg-[var(--surface)] border transition-colors overflow-hidden ${isOpen ? "border-[var(--ink)]" : "border-[var(--line)]"
+                  }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => toggleSelect(idx)}
+                  aria-expanded={isOpen}
+                  className="w-full text-left p-4 flex items-center justify-between gap-3 bg-transparent border-none cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <CompanyAvatar item={item} />
+                    <div className="min-w-0">
+                      <div className="text-[15px] font-semibold tracking-[-0.015em] text-[var(--ink)] truncate">
+                        {item.company}
+                      </div>
+                      <div className="text-[12.5px] text-[var(--mid)] truncate">
+                        {item.role}
+                      </div>
+                      <div className="font-vante-mono text-[10px] uppercase tracking-[0.06em] text-[var(--mid)] mt-0.5">
+                        {item.shortPeriod}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="w-8 h-8 rounded-full border border-[var(--line)] inline-flex items-center justify-center text-[var(--ink)] shrink-0">
+                    {isOpen ? <Minus size={14} /> : <Plus size={14} />}
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div className="px-4 pb-5 pt-3 border-t border-[var(--line)] space-y-4">
+                    <div className="font-vante-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--mid)]">
+                      {item.date} · {item.employmentType}
+                    </div>
+                    <p className="text-[14.5px] leading-[1.6] text-[var(--ink)]">
+                      {item.description}
+                    </p>
+                    <ul className="space-y-2.5">
+                      {item.contributions.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-2.5 text-[13.5px] leading-[1.55] text-[var(--mid)]"
+                        >
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-[var(--ink)]/50 mt-2 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {item.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-full border border-[var(--line)] px-2.5 py-1 font-vante-mono text-[10.5px] text-[var(--mid)]"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                    {item.ctaLabel && item.ctaTo ? (
+                      <Link
+                        to={item.ctaTo}
+                        className="inline-flex items-center gap-1.5 min-h-[40px] text-[13px] font-medium text-[var(--ink)] no-underline"
+                      >
+                        <span>{item.ctaLabel}</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </Link>
+                    ) : item.ctaLabel && item.ctaHref ? (
+                      <a
+                        href={item.ctaHref}
+                        target={item.ctaHref.startsWith("#") ? undefined : "_blank"}
+                        rel={item.ctaHref.startsWith("#") ? undefined : "noopener noreferrer"}
+                        className="inline-flex items-center gap-1.5 min-h-[40px] text-[13px] font-medium text-[var(--ink)] no-underline"
+                      >
+                        <span>{item.ctaLabel}</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          {/* Mobile Education Card */}
+          <div className="rounded-[16px] bg-[var(--surface)] border border-[var(--line)] p-5 flex flex-col gap-1.5">
+            <span className="font-vante-mono text-[10px] uppercase tracking-[0.08em] text-[var(--mid)]">
+              EDUCATION
+            </span>
+            <span className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
+              B.Tech in Cyber Security
+            </span>
+            <span className="text-[13px] text-[var(--mid)]">
+              Godavari Institute of Engineering &amp; Technology (GIET)
+            </span>
+            <span className="font-vante-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--mid)] mt-1">
+              2023 – 2027
+            </span>
+          </div>
+        </div>
+
+        {/* Desktop 4-Column Fabrica-style Bento Grid */}
+        <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
           {/* Column 1: Overview + Company Logos + Download Resume Pill */}
           <div className="rounded-[16px] bg-[var(--surface)] border border-[var(--line)] p-6 flex flex-col justify-between min-h-[360px] lg:min-h-[420px]">
             <div className="flex items-start justify-between gap-4">
@@ -416,18 +552,28 @@ export function VanteExperienceSection({
           ))}
         </div>
 
-        {/* Second Balanced Row: 4th Experience (THIRANEX) + Education */}
-        <div className="mt-3 grid grid-cols-1 lg:grid-cols-4 gap-3">
+        {/* Inline Detail Panel for Row 1 cards (opens right beneath Row 1) */}
+        {selectedItem && selectedIndex !== null && selectedIndex < 3 && (
+          <div className="hidden md:block mb-3">
+            <ExperienceDetailPanel
+              item={selectedItem}
+              reducedMotion={reducedMotion}
+              onClose={() => setSelectedIndex(null)}
+            />
+          </div>
+        )}
+
+        {/* Second Balanced Row (Desktop): 4th Experience (THIRANEX) + Education */}
+        <div className="hidden md:grid mt-3 grid-cols-1 lg:grid-cols-4 gap-3">
           {fourth && (
             <button
               type="button"
               onClick={() => toggleSelect(3)}
               aria-expanded={selectedIndex === 3}
-              className={`lg:col-span-2 text-left rounded-[16px] bg-[var(--surface)] border transition-colors p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] ${
-                selectedIndex === 3
+              className={`lg:col-span-2 text-left rounded-[16px] bg-[var(--surface)] border transition-colors p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] ${selectedIndex === 3
                   ? "border-[var(--ink)]"
                   : "border-[var(--line)] hover:border-[var(--ink)]/40"
-              }`}
+                }`}
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <CompanyAvatar item={fourth} />
@@ -447,11 +593,10 @@ export function VanteExperienceSection({
               </div>
 
               <span
-                className={`w-8 h-8 rounded-full border border-[var(--line)] inline-flex items-center justify-center text-[var(--mid)] shrink-0 transition-transform duration-200 ${
-                  selectedIndex === 3
+                className={`w-8 h-8 rounded-full border border-[var(--line)] inline-flex items-center justify-center text-[var(--mid)] shrink-0 transition-transform duration-200 ${selectedIndex === 3
                     ? "rotate-45 text-[var(--ink)] border-[var(--ink)]"
                     : ""
-                }`}
+                  }`}
               >
                 <Plus size={14} aria-hidden="true" />
               </span>
@@ -476,13 +621,15 @@ export function VanteExperienceSection({
           </div>
         </div>
 
-        {/* Expandable Full Detail Panel when any card is clicked */}
-        {selectedItem && (
-          <ExperienceDetailPanel
-            item={selectedItem}
-            reducedMotion={reducedMotion}
-            onClose={() => setSelectedIndex(null)}
-          />
+        {/* Inline Detail Panel for Row 2 card (THIRANEX) */}
+        {selectedItem && selectedIndex === 3 && (
+          <div className="hidden md:block">
+            <ExperienceDetailPanel
+              item={selectedItem}
+              reducedMotion={reducedMotion}
+              onClose={() => setSelectedIndex(null)}
+            />
+          </div>
         )}
       </div>
     </section>

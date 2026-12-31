@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import SwatchAccordionCore from './SwatchAccordionCore';
 import imgZenTrade from '../../../assets/zentrade-card-cover.jpg';
 import imgMountainBrew from '../../../assets/mountainbrew-card-cover.jpg';
@@ -103,40 +104,53 @@ const expertiseItems = [
 ];
 
 export function DesignExpertiseSwatch() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   return (
-    <div className="w-full h-auto md:h-[580px] lg:h-[620px]">
+    <div className="w-full md:h-[580px] lg:h-[620px]">
       <SwatchAccordionCore
         items={expertiseItems}
         openItem={0}
-        trigger="hover"
+        trigger={isDesktop ? 'hover' : 'click'}
         stripLink={true}
         autoplay={false}
-        direction="auto"
+        direction={isDesktop ? 'horizontal' : 'vertical'}
         narrowLayout="image"
         stripWidth={86}
-        barHeight={58}
+        barHeight={56}
         numbers={true}
         scrim={true}
         textColor="#141414"
         buttonColor="#141414"
         buttonTextColor="#FFFFFF"
-        padding="24px"
+        padding={isDesktop ? '24px' : '18px'}
         gap="8px"
         radius="20px"
         titleFont={{
-          fontSize: '42px',
+          fontSize: isDesktop ? '42px' : '28px',
           fontWeight: 500,
           letterSpacing: '-0.035em',
-          lineHeight: '1.05em',
+          lineHeight: '1.08em',
         }}
         stripFont={{
-          fontSize: '18px',
+          fontSize: isDesktop ? '18px' : '16px',
           fontWeight: 500,
           letterSpacing: '-0.02em',
           lineHeight: '1em',
         }}
         bodyFont={{
-          fontSize: '15px',
+          fontSize: isDesktop ? '15px' : '14.5px',
           fontWeight: 400,
           letterSpacing: '-0.005em',
           lineHeight: '1.5em',
@@ -147,7 +161,7 @@ export function DesignExpertiseSwatch() {
           letterSpacing: '0.02em',
           lineHeight: '1em',
         }}
-        style={{ width: '100%', height: '100%' }}
+        style={isDesktop ? { width: '100%', height: '100%' } : { width: '100%' }}
       />
     </div>
   );

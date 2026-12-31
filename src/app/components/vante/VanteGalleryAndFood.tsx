@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { TactileFlipBook } from "./TactileFlipBook";
+import { SidewaysGallery } from "./SidewaysGallery";
 import imgFood1 from "figma:asset/4875d2e7eace8935728c8128fe0300301e18efbf.png";
 import imgFood2 from "figma:asset/ad57675cce8614b44d61408bb1d546ead2f05e52.png";
 import imgFood3 from "figma:asset/1425c6c587a9f1a9a59917b6089716e183ea714f.png";
@@ -52,15 +52,10 @@ export const SAGAR_GALLERY_PHOTOS = [
 export function TravelGallerySection() {
   return (
     <section
-      aria-label="Travel photography gallery stack"
-      className="w-full py-14 sm:py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none transition-colors duration-300"
+      aria-label="Travel photography gallery"
+      className="w-full bg-[var(--bg)] border-t border-[var(--line)] overflow-x-clip select-none transition-colors duration-300"
     >
-      <div className="max-w-[1360px] mx-auto px-6 md:px-10 mb-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-vante-mono text-[11px] uppercase tracking-[0.12em] text-[var(--mid)]">
-        <span>NEPAL · BHUTAN · INDIA</span>
-        <span>OFF-SCREEN FRAMES · RIDES &amp; STREETS</span>
-      </div>
-
-      <TactileFlipBook photos={SAGAR_GALLERY_PHOTOS} />
+      <SidewaysGallery photos={SAGAR_GALLERY_PHOTOS} />
     </section>
   );
 }

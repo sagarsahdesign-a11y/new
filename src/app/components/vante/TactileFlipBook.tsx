@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import TactileFlipBookCore from './TactileFlipBookCore';
 
 export interface FlipBookPhoto {
@@ -12,6 +12,19 @@ interface TactileFlipBookProps {
 }
 
 export function TactileFlipBook({ photos }: TactileFlipBookProps) {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   const { frontCover, pages, backCover } = useMemo(() => {
     if (!photos.length) {
       return { frontCover: undefined, pages: [], backCover: undefined };
@@ -88,9 +101,9 @@ export function TactileFlipBook({ photos }: TactileFlipBookProps) {
             clickToTurn: true,
           }}
           layout={{
-            spread: 'auto',
-            padding: 44,
-            tilt: 12,
+            spread: isMobile ? 'single' : 'auto',
+            padding: isMobile ? 16 : 44,
+            tilt: isMobile ? 8 : 12,
             background: 'rgba(0, 0, 0, 0)',
           }}
           style={{ width: '100%', height: '100%' }}
