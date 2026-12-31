@@ -3,7 +3,7 @@ import type { CaseStudyData } from "./types";
 export const zentradeCaseStudy: CaseStudyData = {
   slug: "zentrade",
   accent: "#1547DD",
-  seoTitle: "ZenTrade Case Study — Sagar Shah",
+  seoTitle: "ZenTrade – Fintech UX Case Study | Sagar Shah",
   seoDescription:
     "ZenTrade is a trading app concept for Indian markets. It keeps the home screen simple: live index data, a clear chart, and one-tap actions.",
   hero: {

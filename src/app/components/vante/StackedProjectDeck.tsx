@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 export interface StackProjectItem {
   id: string;
@@ -165,42 +165,67 @@ export function StackedProjectDeck({
                 : 1;
             const zIndex = isExiting ? 40 : Math.round(30 - d * 4);
 
+            const cardClassName =
+              'absolute w-full max-w-[540px] aspect-[16/10] rounded-[18px] sm:rounded-[22px] overflow-hidden border border-[var(--line)] bg-[var(--surface)] p-0 block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]';
+            const cardStyle = {
+              zIndex,
+              opacity,
+              pointerEvents: (opacity > 0.2 ? 'auto' : 'none') as 'auto' | 'none',
+              transform: `translate3d(0, ${ty}px, 0) scale(${scale})`,
+              transition: reducedMotion
+                ? 'none'
+                : 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease',
+              boxShadow: '0 24px 54px -16px rgba(0, 0, 0, 0.45)',
+            };
+            const handleCardClick = (e: React.MouseEvent) => {
+              if (swipedRef.current) {
+                e.preventDefault();
+                swipedRef.current = false;
+                return;
+              }
+              if (Math.abs(d) >= 0.25) {
+                e.preventDefault();
+                setManualOffset((prev) => prev + d);
+              }
+            };
+            const imgNode = (
+              <img
+                src={item.image}
+                alt={`${item.title} — ${item.description ?? item.category}`}
+                loading="lazy"
+                draggable={false}
+                className="w-full h-full object-cover pointer-events-none"
+              />
+            );
+
+            if (item.to) {
+              return (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  onClick={handleCardClick}
+                  aria-label={`${item.title} — ${Math.abs(d) < 0.25 ? 'Open project' : 'Bring to front'}`}
+                  className={cardClassName}
+                  style={cardStyle}
+                >
+                  {imgNode}
+                </Link>
+              );
+            }
+
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => {
-                  if (swipedRef.current) {
-                    swipedRef.current = false;
-                    return;
-                  }
-                  if (Math.abs(d) < 0.25) {
-                    openItem(item);
-                  } else {
-                    setManualOffset((prev) => prev + d);
-                  }
-                }}
+                href={item.href || '#projects'}
+                target={item.href ? '_blank' : undefined}
+                rel={item.href ? 'noopener noreferrer' : undefined}
+                onClick={handleCardClick}
                 aria-label={`${item.title} — ${Math.abs(d) < 0.25 ? 'Open project' : 'Bring to front'}`}
-                className="absolute w-full max-w-[540px] aspect-[16/10] rounded-[18px] sm:rounded-[22px] overflow-hidden border border-[var(--line)] bg-[var(--surface)] p-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
-                style={{
-                  zIndex,
-                  opacity,
-                  pointerEvents: opacity > 0.2 ? 'auto' : 'none',
-                  transform: `translate3d(0, ${ty}px, 0) scale(${scale})`,
-                  transition: reducedMotion
-                    ? 'none'
-                    : 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease',
-                  boxShadow: '0 24px 54px -16px rgba(0, 0, 0, 0.45)',
-                }}
+                className={cardClassName}
+                style={cardStyle}
               >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  draggable={false}
-                  className="w-full h-full object-cover pointer-events-none"
-                />
-              </button>
+                {imgNode}
+              </a>
             );
           })}
         </div>
@@ -225,14 +250,25 @@ export function StackedProjectDeck({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => openItem(current)}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] text-[var(--bg)] px-5 sm:px-6 min-h-[44px] text-[13px] font-medium border-none cursor-pointer hover:opacity-85 transition-opacity"
-            >
-              <span>{current.title}</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </button>
+            {current.to ? (
+              <Link
+                to={current.to}
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] text-[var(--bg)] px-5 sm:px-6 min-h-[44px] text-[13px] font-medium no-underline hover:opacity-85 transition-opacity"
+              >
+                <span>{current.title}</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            ) : (
+              <a
+                href={current.href || '#projects'}
+                target={current.href ? '_blank' : undefined}
+                rel={current.href ? 'noopener noreferrer' : undefined}
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] text-[var(--bg)] px-5 sm:px-6 min-h-[44px] text-[13px] font-medium no-underline hover:opacity-85 transition-opacity"
+              >
+                <span>{current.title}</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            )}
 
             <button
               type="button"

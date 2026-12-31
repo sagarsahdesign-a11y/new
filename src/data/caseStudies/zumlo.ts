@@ -3,7 +3,7 @@ import type { CaseStudyData } from "./types";
 export const zumloCaseStudy: CaseStudyData = {
   slug: "zumlo",
   accent: "#043A4E",
-  seoTitle: "Zumlo 2.0 Case Study — Sagar Shah",
+  seoTitle: "Zumlo 2.0 – Wellness App Design | Sagar Shah",
   seoDescription:
     "A calmer way to check in with yourself: mood, stress and daily activity in one app.",
   hero: {

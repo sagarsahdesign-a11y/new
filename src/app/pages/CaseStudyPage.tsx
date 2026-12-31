@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navigate, useParams } from "react-router";
 import { caseStudies } from "../../data/caseStudies";
+import { PERSON_SCHEMA, usePageSeo } from "../hooks/usePageSeo";
 import { CaseStudyHero } from "../components/case-study/CaseStudyHero";
 import { CaseStudyOverview } from "../components/case-study/CaseStudyOverview";
 import { CaseStudyProblems } from "../components/case-study/CaseStudyProblems";
@@ -41,27 +42,25 @@ export default function CaseStudyPage() {
     };
   }, [slug]);
 
-  useEffect(() => {
-    if (!study) return;
-
-    const prevTitle = document.title;
-    const metaDesc = document.querySelector<HTMLMetaElement>(
-      'meta[name="description"]'
-    );
-    const prevDesc = metaDesc?.getAttribute("content") ?? null;
-
-    document.title = study.seoTitle;
-    if (metaDesc) {
-      metaDesc.setAttribute("content", study.seoDescription);
-    }
-
-    return () => {
-      document.title = prevTitle;
-      if (metaDesc && prevDesc !== null) {
-        metaDesc.setAttribute("content", prevDesc);
-      }
-    };
-  }, [study]);
+  usePageSeo({
+    title: study ? study.seoTitle : "Case Study | Sagar Shah",
+    description: study
+      ? study.seoDescription
+      : "Product design case study by Sagar Shah.",
+    canonicalPath: study ? `/work/${study.slug}` : "/",
+    ogType: "article",
+    ogImage: study?.hero.cover,
+    jsonLd: study
+      ? {
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: study.seoTitle,
+          description: study.seoDescription,
+          url: `https://sagar-sah.com.np/work/${study.slug}`,
+          author: PERSON_SCHEMA,
+        }
+      : undefined,
+  });
 
   if (!study) {
     return <Navigate to="/" replace />;

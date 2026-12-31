@@ -19,6 +19,7 @@ import { StackedProjectDeck, type StackProjectItem } from "../components/vante/S
 import { VanteAboutSection } from "../components/vante/VanteAboutSection";
 import { VanteExperienceSection, type ExperienceEntry } from "../components/vante/VanteExperienceSection";
 import { RealWorldIncidentSection } from "../components/security/RealWorldIncidentSection";
+import { PERSON_SCHEMA, usePageSeo } from "../hooks/usePageSeo";
 
 const secExperienceEntries: ExperienceEntry[] = [
   {
@@ -172,6 +173,21 @@ const securityAccordionItems = [
 
 export default function SecurityPage() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  usePageSeo({
+    title: "Sagar Shah | Cybersecurity & Detection Engineering",
+    description:
+      "Cybersecurity analyst and detection engineering portfolio by Sagar Shah featuring Wazuh SIEM validation, Exploit2Detect, ShieldUX, and real-world incident analysis.",
+    canonicalPath: "/security",
+    ogType: "website",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      url: "https://sagar-sah.com.np/security",
+      name: "Sagar Shah | Cybersecurity & Detection Engineering",
+      author: PERSON_SCHEMA,
+    },
+  });
   const [openAcc, setOpenAcc] = useState<number | null>(0);
 
   useEffect(() => {

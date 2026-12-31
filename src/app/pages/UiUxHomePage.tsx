@@ -7,6 +7,7 @@ import { VanteAboutSection } from "../components/vante/VanteAboutSection";
 import { VanteExperienceSection, type ExperienceEntry } from "../components/vante/VanteExperienceSection";
 import { WorkShowcaseSection } from "../components/vante/WorkShowcaseSection";
 import { DesignExpertiseSwatch } from "../components/vante/DesignExpertiseSwatch";
+import { PERSON_SCHEMA, WEBSITE_SCHEMA, usePageSeo } from "../hooks/usePageSeo";
 
 const uiuxExperience: ExperienceEntry[] = [
   {
@@ -122,6 +123,18 @@ const uiuxRibbonItems: VanteCardItem[] = [
 
 export default function UiUxHomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  usePageSeo({
+    title: "Sagar Shah | Product Designer & UI/UX Designer",
+    description:
+      "Explore Sagar Shah's product design portfolio featuring mobile apps, web experiences, design systems, fintech projects and AI-powered products.",
+    canonicalPath: "/",
+    ogType: "website",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [PERSON_SCHEMA, WEBSITE_SCHEMA],
+    },
+  });
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] transition-colors duration-300">

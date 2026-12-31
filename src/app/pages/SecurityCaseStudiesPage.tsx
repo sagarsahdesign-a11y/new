@@ -3,18 +3,26 @@ import { ArrowLeft, Search, X } from "lucide-react";
 import { Link } from "react-router";
 import { securityCaseStudies } from "../../data/securityCaseStudies";
 import { IncidentCaseStudyCard } from "../components/security/IncidentCaseStudyCard";
+import { PERSON_SCHEMA, usePageSeo } from "../hooks/usePageSeo";
 
 export default function SecurityCaseStudiesPage() {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("ALL");
 
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = "Real-World Incident Analysis — Sagar Sah";
-    return () => {
-      document.title = prevTitle;
-    };
-  }, []);
+  usePageSeo({
+    title: "Real-World Incident Analysis | Sagar Shah",
+    description:
+      "Independent cybersecurity incident analyses and defensive monitoring case studies by Sagar Shah.",
+    canonicalPath: "/security/case-studies",
+    ogType: "website",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Real-World Incident Analysis",
+      url: "https://sagar-sah.com.np/security/case-studies",
+      author: PERSON_SCHEMA,
+    },
+  });
 
   const categories = useMemo(() => {
     const unique = Array.from(

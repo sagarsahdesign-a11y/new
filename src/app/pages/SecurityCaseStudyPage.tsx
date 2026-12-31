@@ -7,25 +7,7 @@ import {
 } from "../../data/securityCaseStudies";
 import { IncidentCoverSlot } from "../components/security/IncidentCaseStudyCard";
 import { MarkdownIncidentBody } from "../components/security/MarkdownIncidentBody";
-
-function upsertMeta(attr: "name" | "property", key: string, value: string) {
-  let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-  const existed = Boolean(el);
-  const prev = el?.getAttribute("content") ?? null;
-  if (!el) {
-    el = document.createElement("meta");
-    el.setAttribute(attr, key);
-    document.head.appendChild(el);
-  }
-  el.setAttribute("content", value);
-  return () => {
-    if (!existed) {
-      el?.remove();
-    } else if (prev !== null) {
-      el?.setAttribute("content", prev);
-    }
-  };
-}
+import { PERSON_SCHEMA, usePageSeo } from "../hooks/usePageSeo";
 
 export default function SecurityCaseStudyPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -34,25 +16,25 @@ export default function SecurityCaseStudyPage() {
   const [activeHeading, setActiveHeading] = useState<string>("");
   const [readProgress, setReadProgress] = useState(0);
 
-  useEffect(() => {
-    if (!study) return;
-
-    const prevTitle = document.title;
-    document.title = `${study.cardTitle} — Sagar Sah`;
-
-    const cleanups = [
-      upsertMeta("name", "description", study.description),
-      upsertMeta("property", "og:title", study.cardTitle),
-      upsertMeta("property", "og:description", study.description),
-      upsertMeta("property", "og:type", "article"),
-      upsertMeta("property", "og:image", study.coverImage),
-    ];
-
-    return () => {
-      document.title = prevTitle;
-      cleanups.forEach((fn) => fn());
-    };
-  }, [study]);
+  usePageSeo({
+    title: study ? `${study.cardTitle} | Sagar Shah` : "Incident Analysis | Sagar Shah",
+    description: study
+      ? study.description
+      : "Independent cybersecurity incident analysis by Sagar Shah.",
+    canonicalPath: study ? `/security/case-studies/${study.slug}` : "/security/case-studies",
+    ogType: "article",
+    ogImage: study?.coverImage,
+    jsonLd: study
+      ? {
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          headline: study.cardTitle,
+          description: study.description,
+          url: `https://sagar-sah.com.np/security/case-studies/${study.slug}`,
+          author: PERSON_SCHEMA,
+        }
+      : undefined,
+  });
 
   useEffect(() => {
     const onScroll = () => {

@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router';
 import { MasonryGallery } from '../components/vante/MasonryGallery';
 import { FilmNegativeStrip } from '../components/vante/FilmNegativeStrip';
+import { PERSON_SCHEMA, usePageSeo } from '../hooks/usePageSeo';
 import {
   SAGAR_FOOD_PHOTOS,
   SAGAR_GALLERY_PHOTOS,
@@ -33,6 +34,22 @@ const currentlyItems = [
 ];
 
 export default function AboutPage() {
+  usePageSeo({
+    title: 'About Sagar Shah | Product Designer',
+    description:
+      'Learn about Sagar Shah (Sagar Kumar Sah), a Product Designer from Nepal pursuing B.Tech in Cyber Security in India — his design journey, travel photography, and work.',
+    canonicalPath: '/about',
+    ogType: 'profile',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      '@id': 'https://sagar-sah.com.np/about#profile',
+      url: 'https://sagar-sah.com.np/about',
+      name: 'About Sagar Shah | Product Designer',
+      mainEntity: PERSON_SCHEMA,
+    },
+  });
+
   const travelImages = SAGAR_GALLERY_PHOTOS.map((p) => ({
     src: p.src,
     alt: `${p.title} — ${p.location}`,
