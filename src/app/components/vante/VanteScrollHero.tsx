@@ -412,6 +412,7 @@ void main(){
       };
 
       const onStageClick = (e: MouseEvent) => {
+        if ((e.target as HTMLElement | null)?.closest('.top, .bot')) return;
         const hit = findHit(e.clientX, e.clientY);
         if (!hit) return;
         if (hit.item.to) {
