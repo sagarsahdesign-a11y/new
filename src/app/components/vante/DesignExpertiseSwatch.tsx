@@ -92,8 +92,8 @@ const expertiseItems = [
     tags: 'Prototyping, Micro-interactions, Motion',
     color: '#E5E4EC',
     focus: 64,
-    button: 'Launch ShieldUX',
-    link: 'https://shield-ux.vercel.app/',
+    button: 'View on Behance',
+    link: 'https://www.behance.net/sagarsahdesign',
     newTab: true,
     videoSrc: '/videos/showcase/07-sunriot.mp4',
     image: {
