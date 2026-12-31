@@ -15,7 +15,6 @@ import {
 import { Exploit2DetectArchitecture } from "../components/security/Exploit2DetectArchitecture";
 import { VanteScrollHero, type VanteCardItem } from "../components/vante/VanteScrollHero";
 import { VanteMenuOverlay } from "../components/vante/VanteMenuOverlay";
-import { VanteGalleryAndFood } from "../components/vante/VanteGalleryAndFood";
 import { StackedProjectDeck, type StackProjectItem } from "../components/vante/StackedProjectDeck";
 import { VanteAboutSection } from "../components/vante/VanteAboutSection";
 import { VanteExperienceSection, type ExperienceEntry } from "../components/vante/VanteExperienceSection";
@@ -375,9 +374,6 @@ export default function SecurityPage() {
 
       {/* 6. Recent Experience */}
       <VanteExperienceSection id="sec-experience" items={secExperienceEntries} />
-
-      {/* 6. Photography, Rides & Food */}
-      <VanteGalleryAndFood />
 
       {/* 7. Skills, Experience, Education, Certifications */}
       <section
