@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { TravelGalleryStack } from "./TravelGalleryStack";
+import { TactileFlipBook } from "./TactileFlipBook";
 import imgFood1 from "figma:asset/4875d2e7eace8935728c8128fe0300301e18efbf.png";
 import imgFood2 from "figma:asset/ad57675cce8614b44d61408bb1d546ead2f05e52.png";
 import imgFood3 from "figma:asset/1425c6c587a9f1a9a59917b6089716e183ea714f.png";
@@ -49,7 +49,23 @@ export const SAGAR_GALLERY_PHOTOS = [
   { src: "/gallery/mumbai-cathedral-sky.jpg", title: "FORT CATHEDRAL", location: "COLABA" },
 ];
 
-export function VanteGalleryAndFood() {
+export function TravelGallerySection() {
+  return (
+    <section
+      aria-label="Travel photography gallery stack"
+      className="w-full py-14 sm:py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none transition-colors duration-300"
+    >
+      <div className="max-w-[1360px] mx-auto px-6 md:px-10 mb-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-vante-mono text-[11px] uppercase tracking-[0.12em] text-[var(--mid)]">
+        <span>NEPAL · BHUTAN · INDIA</span>
+        <span>OFF-SCREEN FRAMES · RIDES &amp; STREETS</span>
+      </div>
+
+      <TactileFlipBook photos={SAGAR_GALLERY_PHOTOS} />
+    </section>
+  );
+}
+
+export function FoodMarqueeSection() {
   const [foodPaused, setFoodPaused] = useState(false);
   const [foodInView, setFoodInView] = useState(true);
   const foodRef = useRef<HTMLElement | null>(null);
@@ -72,7 +88,6 @@ export function VanteGalleryAndFood() {
     return () => obs.disconnect();
   }, []);
 
-  // Varied editorial card sizes matching the top-aligned gallery marquee
   const foodHeights = [
     "w-[180px] sm:w-[250px] h-[250px] sm:h-[360px]",
     "w-[160px] sm:w-[215px] h-[160px] sm:h-[215px]",
@@ -83,58 +98,51 @@ export function VanteGalleryAndFood() {
   ];
 
   return (
+    <section
+      ref={foodRef}
+      aria-label="Food and midnight cooking"
+      onMouseEnter={() => setFoodPaused(true)}
+      onMouseLeave={() => setFoodPaused(false)}
+      onTouchStart={() => setFoodPaused(true)}
+      onTouchEnd={() => setFoodPaused(false)}
+      className="w-full py-14 sm:py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none touch-pan-y transition-colors duration-300"
+    >
+      <div
+        className="flex items-start gap-3 sm:gap-4 w-max will-change-transform"
+        style={{
+          animation: reducedMotion ? "none" : "scrollL 44s linear infinite",
+          animationPlayState: foodPaused || !foodInView ? "paused" : "running",
+        }}
+      >
+        {[...foods, ...foods].map((item, idx) => (
+          <div
+            key={`${item.src}-${idx}`}
+            className={`${foodHeights[idx % foodHeights.length]} shrink-0 rounded-[10px] overflow-hidden bg-[var(--surface-2)]`}
+          >
+            <img
+              src={item.src}
+              alt={item.label}
+              loading="lazy"
+              draggable={false}
+              className="w-full h-full object-cover block"
+            />
+          </div>
+        ))}
+      </div>
+
+      <div className="max-w-[1360px] mx-auto px-6 md:px-10 mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-vante-mono text-[11px] uppercase tracking-[0.12em] text-[var(--mid)]">
+        <span>MIDNIGHT FUEL / HOMEMADE KITCHEN</span>
+        <span>PIZZA · SKEWERS · WRAP · BIRYANI</span>
+      </div>
+    </section>
+  );
+}
+
+export function VanteGalleryAndFood() {
+  return (
     <>
-      {/* Interactive Framer-Style Travel Gallery Stack */}
-      <section
-        aria-label="Travel photography gallery stack"
-        className="w-full py-14 sm:py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none transition-colors duration-300"
-      >
-        <TravelGalleryStack photos={SAGAR_GALLERY_PHOTOS} />
-
-        <div className="max-w-[1360px] mx-auto px-6 md:px-10 mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 font-vante-mono text-[11px] uppercase tracking-[0.12em] text-[var(--mid)]">
-          <span>NEPAL · BHUTAN · INDIA</span>
-          <span>OFF-SCREEN FRAMES · RIDES &amp; STREETS</span>
-        </div>
-      </section>
-
-      {/* Top-Aligned Varied-Height Food Marquee */}
-      <section
-        ref={foodRef}
-        aria-label="Food and midnight cooking"
-        onMouseEnter={() => setFoodPaused(true)}
-        onMouseLeave={() => setFoodPaused(false)}
-        onTouchStart={() => setFoodPaused(true)}
-        onTouchEnd={() => setFoodPaused(false)}
-        className="w-full py-14 sm:py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--line)] overflow-hidden select-none touch-pan-y transition-colors duration-300"
-      >
-        <div
-          className="flex items-start gap-3 sm:gap-4 w-max will-change-transform"
-          style={{
-            animation: reducedMotion ? "none" : "scrollL 44s linear infinite",
-            animationPlayState: foodPaused || !foodInView ? "paused" : "running",
-          }}
-        >
-          {[...foods, ...foods].map((item, idx) => (
-            <div
-              key={`${item.src}-${idx}`}
-              className={`${foodHeights[idx % foodHeights.length]} shrink-0 rounded-[10px] overflow-hidden bg-[var(--surface-2)]`}
-            >
-              <img
-                src={item.src}
-                alt={item.label}
-                loading="lazy"
-                draggable={false}
-                className="w-full h-full object-cover block"
-              />
-            </div>
-          ))}
-        </div>
-
-        <div className="max-w-[1360px] mx-auto px-6 md:px-10 mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-vante-mono text-[11px] uppercase tracking-[0.12em] text-[var(--mid)]">
-          <span>MIDNIGHT FUEL / HOMEMADE KITCHEN</span>
-          <span>PIZZA · SKEWERS · WRAP · BIRYANI</span>
-        </div>
-      </section>
+      <TravelGallerySection />
+      <FoodMarqueeSection />
     </>
   );
 }

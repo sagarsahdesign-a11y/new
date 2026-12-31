@@ -115,7 +115,7 @@ export function SagarAbout() {
               <motion.button
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => window.open("https://drive.google.com/file/d/14h3tJdt53D2hXQq6d3jlFpNO55HU79yz/view?usp=sharing", "_blank")}
+                onClick={() => window.open("https://drive.google.com/file/d/1s1JNBPGIjJXA0s1_z7HFP2htHEjN-QSb/view?usp=drivesdk", "_blank")}
                 className="flex items-center gap-2 bg-[#fe6301] text-white rounded-full px-7 py-3 text-[15px] font-medium tracking-[-0.3px]"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >

@@ -7,7 +7,10 @@ import imgPasswordAnalyzer from "../assets/security/password-analyzer.jpg";
 import imgSecureLogin from "../assets/security/secure-login.jpg";
 
 export const RESUME_URL =
-  "https://drive.google.com/file/d/14h3tJdt53D2hXQq6d3jlFpNO55HU79yz/view?usp=sharing";
+  "https://drive.google.com/file/d/1NSSSR9MKdiRciAEcfZgIQoNnb9yb9stK/view?usp=sharing";
+
+export const UIUX_RESUME_URL =
+  "https://drive.google.com/file/d/1s1JNBPGIjJXA0s1_z7HFP2htHEjN-QSb/view?usp=drivesdk";
 
 export const securityHero = {
   availability: "Available for full-time opportunities",

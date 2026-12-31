@@ -1,6 +1,6 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { RESUME_URL } from "../../../data/securityPortfolio";
+import { UIUX_RESUME_URL } from "../../../data/securityPortfolio";
 import { Crosshair } from "./EditorialGrid";
 
 const heroMetrics = [
@@ -77,7 +77,7 @@ export function EditorialHero() {
                 <ArrowDownRight size={15} aria-hidden="true" />
               </a>
               <a
-                href={RESUME_URL}
+                href={UIUX_RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-[#d4d4d8] bg-white text-[#18181b] px-6 py-3 text-[14px] font-medium no-underline hover:bg-[#f4f4f5] transition-colors"

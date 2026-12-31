@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, Plus } from 'lucide-react';
-import { RESUME_URL } from '../../../data/securityPortfolio';
+import { useLocation } from 'react-router';
+import { RESUME_URL, UIUX_RESUME_URL } from '../../../data/securityPortfolio';
 
 interface VanteAboutSectionProps {
   id: string;
@@ -19,6 +20,8 @@ export function VanteAboutSection({
   secondaryLabel,
   secondaryHref,
 }: VanteAboutSectionProps) {
+  const { pathname } = useLocation();
+  const resumeHref = pathname.startsWith('/security') ? RESUME_URL : UIUX_RESUME_URL;
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [cardHovered, setCardHovered] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -181,7 +184,7 @@ export function VanteAboutSection({
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href={RESUME_URL}
+              href={resumeHref}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-[var(--ink)] hover:opacity-90 hover:scale-[1.03] active:scale-[0.97] text-[var(--bg)] px-6 min-h-[44px] text-[13px] font-medium no-underline transition-all duration-200"

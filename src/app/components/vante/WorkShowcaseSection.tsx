@@ -81,25 +81,11 @@ export function WorkShowcaseSection({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(!prefersReducedMotion);
   const [userPaused, setUserPaused] = useState(false);
-  const [progress, setProgress] = useState(0);
 
   const activeClip = clips[activeIndex] ?? clips[0];
   const nextClip = clips[(activeIndex + 1) % clips.length] ?? clips[0];
 
-  const goToClip = useCallback(
-    (index: number) => {
-      const normalized = ((index % clips.length) + clips.length) % clips.length;
-      setProgress(0);
-      setActiveIndex(normalized);
-      if (!userPaused) {
-        setIsPlaying(true);
-      }
-    },
-    [clips.length, userPaused]
-  );
-
   const handleEnded = useCallback(() => {
-    setProgress(0);
     setActiveIndex((prev) => (prev + 1) % clips.length);
   }, [clips.length]);
 
@@ -174,9 +160,9 @@ export function WorkShowcaseSection({
         </div>
       </div>
 
-      {/* Full-Screen 1920x1080 (16:9) Looping Reel Stage — 100% clean, zero text on video */}
-      <div className="w-full bg-black">
-        <div className="relative w-full max-w-[1920px] mx-auto aspect-video bg-black overflow-hidden">
+      {/* Compact 16:9 Looping Reel Stage — 100% clean, zero text on video */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-10">
+        <div className="relative w-full max-w-[1040px] mx-auto aspect-video bg-black border border-[var(--line)] overflow-hidden">
           <video
             ref={videoRef}
             key={activeClip.src}
@@ -186,12 +172,6 @@ export function WorkShowcaseSection({
             autoPlay={!prefersReducedMotion}
             preload="auto"
             onEnded={handleEnded}
-            onTimeUpdate={(e) => {
-              const v = e.currentTarget;
-              if (v.duration > 0) {
-                setProgress((v.currentTime / v.duration) * 100);
-              }
-            }}
             onClick={togglePlay}
             className="w-full h-full object-contain cursor-pointer block"
           />
@@ -207,42 +187,6 @@ export function WorkShowcaseSection({
             aria-hidden="true"
             className="hidden"
           />
-        </div>
-      </div>
-
-      {/* Minimal progress bar & chapter strip below the video (never over the video) */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-10 pt-4">
-        <div className="w-full h-[2px] bg-[var(--line)] overflow-hidden rounded-full mb-4">
-          <div
-            className="h-full bg-[var(--ink)] transition-[width] duration-150 ease-linear"
-            style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
-          />
-        </div>
-
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar max-w-full py-0.5">
-            {clips.map((clip, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={clip.id}
-                  type="button"
-                  onClick={() => goToClip(idx)}
-                  className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 min-h-[34px] text-[10.5px] sm:text-[11px] font-vante-mono tracking-[0.05em] uppercase border transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]'
-                      : 'bg-transparent text-[var(--mid)] border-[var(--line)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  <span>{clip.title}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <span className="hidden lg:inline-block shrink-0 font-vante-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--mid)]">
-            {activeClip.subtitle}
-          </span>
         </div>
       </div>
     </section>

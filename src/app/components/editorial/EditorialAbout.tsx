@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { RESUME_URL } from "../../../data/securityPortfolio";
+import { UIUX_RESUME_URL } from "../../../data/securityPortfolio";
 import { EditorialSection, EditorialSectionHeader } from "./EditorialGrid";
 
 const testimonials = [
@@ -53,7 +53,7 @@ export function EditorialAbout() {
 
             <div className="pt-4 flex flex-wrap gap-3">
               <a
-                href={RESUME_URL}
+                href={UIUX_RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#18181b] text-white px-6 py-3 text-[14px] font-medium no-underline hover:bg-[#313131] transition-colors"

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { LiquidThemeToggle } from './LiquidThemeToggle';
 import { EyeFollowButton } from './EyeFollowButton';
 import { HamburgerMenuIcon } from './HamburgerMenuIcon';
+import { StarfieldBackground } from './StarfieldBackground';
 
 const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
@@ -467,6 +468,7 @@ void main(){
   return (
     <div id="track" ref={trackRef}>
       <main className="stage" id="stage" ref={stageRef}>
+        <StarfieldBackground />
         <h1 aria-label={`${line1} ${line2}`}>
           <div className="hl" id="l1" ref={l1Ref} aria-hidden="true">
             <span>{line1}</span>

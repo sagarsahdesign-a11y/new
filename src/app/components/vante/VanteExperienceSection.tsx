@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Plus, X } from "lucide-react";
-import { Link } from "react-router";
-import { RESUME_URL } from "../../../data/securityPortfolio";
+import { Link, useLocation } from "react-router";
+import { RESUME_URL, UIUX_RESUME_URL } from "../../../data/securityPortfolio";
 import { ConclaveText } from "./ConclaveText";
 
 export interface ExperienceEntry {
@@ -29,6 +29,33 @@ interface VanteExperienceSectionProps {
   defaultActiveIndex?: number;
 }
 
+function CompanyAvatar({
+  item,
+  size = "md",
+}: {
+  item: ExperienceEntry;
+  size?: "sm" | "md";
+}) {
+  const dim = size === "sm" ? "w-8 h-8 rounded-[8px]" : "w-9 h-9 rounded-[10px]";
+  if (item.logoSrc) {
+    return (
+      <img
+        src={item.logoSrc}
+        alt={`${item.company} logo`}
+        loading="lazy"
+        className={`${dim} object-cover shrink-0 border border-[var(--line)] bg-white`}
+      />
+    );
+  }
+  return (
+    <span
+      className={`${dim} shrink-0 border border-[var(--line)] bg-[var(--surface-2)] inline-flex items-center justify-center font-vante-mono text-[11px] font-semibold text-[var(--ink)]`}
+    >
+      {item.monogram}
+    </span>
+  );
+}
+
 function ExperienceDetailPanel({
   item,
   reducedMotion,
@@ -54,7 +81,7 @@ function ExperienceDetailPanel({
     <div
       role="region"
       aria-label={`${item.company} — ${item.role} details`}
-      className="mt-3.5 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] p-6 sm:p-8"
+      className="mt-3 rounded-[18px] bg-[var(--surface)] border border-[var(--line)] p-6 sm:p-8"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0)" : "translateY(6px)",
@@ -80,7 +107,7 @@ function ExperienceDetailPanel({
           type="button"
           onClick={onClose}
           aria-label="Close experience details"
-          className="w-8 h-8 rounded-full border border-[var(--line)] inline-flex items-center justify-center text-[var(--mid)] hover:text-[var(--ink)] hover:border-[var(--ink)]/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
+          className="w-9 h-9 rounded-full border border-[var(--line)] inline-flex items-center justify-center text-[var(--mid)] hover:text-[var(--ink)] hover:border-[var(--ink)]/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
         >
           <X size={14} aria-hidden="true" />
         </button>
@@ -99,118 +126,191 @@ function ExperienceDetailPanel({
             <ConclaveText
               key={item.number}
               text={item.description}
-              color="var(--ink)"
-              background="transparent"
-              padding={24}
-              font={{
-                fontSize: 17,
-                lineHeight: 1.6,
-                letterSpacing: "-0.015em",
-                fontWeight: 400,
-              }}
-              motion={{
-                trigger: "mount",
-                delay: 0.25,
-                gap: 0.25,
-                flight: 0.95,
-                act: 0.7,
-                hold: 2.4,
-                loop: true,
-                rest: 0.8,
-                lane: "auto",
-              }}
+              padding={20}
+              borderRadius={12}
+              borderColor="transparent"
+              backgroundColor="transparent"
+              fontSize={16}
+              lineHeight={1.65}
+              textColor="var(--ink)"
+              blurAmount={6}
+              triggerMode="inView"
+              highlightColor="rgba(160, 160, 160, 0.2)"
             />
           </div>
+
+          <div className="mt-5 flex flex-wrap gap-1.5">
+            {item.skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-[var(--line)] px-3 py-1 font-vante-mono text-[11px] text-[var(--mid)]"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+
+          {item.ctaLabel && item.ctaTo ? (
+            <Link
+              to={item.ctaTo}
+              className="mt-6 inline-flex items-center gap-1.5 min-h-[44px] text-[13.5px] font-medium text-[var(--ink)] no-underline hover:opacity-75 transition-opacity"
+            >
+              <span>{item.ctaLabel}</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          ) : item.ctaLabel && item.ctaHref ? (
+            <a
+              href={item.ctaHref}
+              target={item.ctaHref.startsWith("#") ? undefined : "_blank"}
+              rel={item.ctaHref.startsWith("#") ? undefined : "noopener noreferrer"}
+              className="mt-6 inline-flex items-center gap-1.5 min-h-[44px] text-[13.5px] font-medium text-[var(--ink)] no-underline hover:opacity-75 transition-opacity"
+            >
+              <span>{item.ctaLabel}</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ) : null}
         </div>
 
-        <div className="flex flex-col justify-between h-full">
-          <ul className="space-y-3 list-none p-0 m-0">
-            {item.contributions.map((point) => (
-              <li
-                key={point}
-                className="flex items-start gap-3 text-[14.5px] leading-[1.55] text-[var(--ink)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="font-vante-mono text-[11px] text-[var(--mid)] mt-1 shrink-0"
-                >
-                  •
-                </span>
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
+        <ul className="space-y-3.5 lg:border-l lg:border-[var(--line)] lg:pl-7">
+          {item.contributions.map((point) => (
+            <li
+              key={point}
+              className="flex items-start gap-3 text-[14.5px] sm:text-[15px] leading-[1.6] text-[var(--mid)]"
+            >
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-[var(--ink)]/50 mt-2.5 shrink-0"
+                aria-hidden="true"
+              />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
-          <div className="mt-6 pt-5 border-t border-[var(--line)] flex flex-col gap-4">
-            <div className="flex flex-wrap gap-1.5">
-              {item.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full border border-[var(--line)] px-3 py-1 font-vante-mono text-[11px] text-[var(--mid)]"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-
-            {item.ctaLabel && item.ctaTo ? (
-              <Link
-                to={item.ctaTo}
-                className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink)] no-underline hover:opacity-75 transition-opacity self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
-              >
-                <span>{item.ctaLabel}</span>
-                <ArrowUpRight
-                  size={14}
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
-            ) : item.ctaLabel && item.ctaHref ? (
-              <a
-                href={item.ctaHref}
-                target={item.ctaHref.startsWith("#") ? undefined : "_blank"}
-                rel={
-                  item.ctaHref.startsWith("#")
-                    ? undefined
-                    : "noopener noreferrer"
-                }
-                className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink)] no-underline hover:opacity-75 transition-opacity self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
-              >
-                <span>{item.ctaLabel}</span>
-                <ArrowUpRight
-                  size={14}
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
-            ) : null}
+function BentoExperienceColumn({
+  item,
+  index,
+  isSelected,
+  headerPosition,
+  onSelect,
+}: {
+  item: ExperienceEntry;
+  index: number;
+  isSelected: boolean;
+  headerPosition: "top" | "bottom";
+  onSelect: () => void;
+}) {
+  const headerCard = (
+    <div className="rounded-[16px] bg-[var(--surface)] border border-[var(--line)] px-4 py-3.5 flex items-center justify-between gap-3">
+      <div className="flex items-center gap-3 min-w-0">
+        <CompanyAvatar item={item} />
+        <div className="min-w-0">
+          <div className="text-[14px] font-semibold tracking-[-0.015em] text-[var(--ink)] truncate">
+            {item.company}
+          </div>
+          <div className="text-[12px] text-[var(--mid)] truncate">
+            {item.role}
           </div>
         </div>
       </div>
+      <span className="font-vante-mono text-[10px] tracking-[0.06em] uppercase text-[var(--mid)] shrink-0">
+        {item.shortPeriod.split("–")[0]?.trim()}
+      </span>
+    </div>
+  );
+
+  const bodyCard = (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-expanded={isSelected}
+      className={`flex-1 w-full text-left rounded-[16px] bg-[var(--surface)] border transition-colors p-5 sm:p-6 flex flex-col justify-between gap-8 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] ${
+        isSelected
+          ? "border-[var(--ink)]"
+          : "border-[var(--line)] hover:border-[var(--ink)]/40"
+      }`}
+    >
+      <div className="flex items-center justify-between gap-3">
+        {/* Five minimal status dots matching the reference aesthetic */}
+        <span className="inline-flex items-center gap-1" aria-hidden="true">
+          {Array.from({ length: 5 }).map((_, dotIdx) => (
+            <span
+              key={dotIdx}
+              className={`w-1.5 h-1.5 rounded-full ${
+                dotIdx <= index + 1 ? "bg-[var(--ink)]" : "bg-[var(--line)]"
+              }`}
+            />
+          ))}
+        </span>
+
+        <span
+          className={`w-7 h-7 rounded-full border border-[var(--line)] inline-flex items-center justify-center text-[var(--mid)] transition-transform duration-200 ${
+            isSelected ? "rotate-45 text-[var(--ink)] border-[var(--ink)]" : ""
+          }`}
+        >
+          <Plus size={13} aria-hidden="true" />
+        </span>
+      </div>
+
+      <div>
+        <p className="text-[15.5px] sm:text-[16.5px] leading-[1.48] tracking-[-0.015em] text-[var(--ink)]">
+          {item.description}
+        </p>
+        <div className="mt-4 flex items-center justify-between gap-2 font-vante-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--mid)]">
+          <span>{item.shortPeriod}</span>
+          <span>{isSelected ? "Close" : "Details"}</span>
+        </div>
+      </div>
+    </button>
+  );
+
+  return (
+    <div className="flex flex-col gap-2.5 h-full min-h-[360px] lg:min-h-[420px]">
+      {headerPosition === "top" ? (
+        <>
+          {headerCard}
+          {bodyCard}
+        </>
+      ) : (
+        <>
+          {bodyCard}
+          {headerCard}
+        </>
+      )}
     </div>
   );
 }
 
 export function VanteExperienceSection({
   id = "experience",
-  eyebrow = "Work history",
-  heading = "Professional Experience.",
+  eyebrow = "Experience",
+  heading = "Experience.",
   items,
-  defaultActiveIndex = 2,
 }: VanteExperienceSectionProps) {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-  const safeDefault =
-    defaultActiveIndex >= 0 && defaultActiveIndex < items.length
-      ? defaultActiveIndex
-      : 0;
-  const [mobileOpen, setMobileOpen] = useState<number | null>(safeDefault);
+  const { pathname } = useLocation();
+  const resumeHref = pathname.startsWith("/security") ? RESUME_URL : UIUX_RESUME_URL;
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
-  const reducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
-  const activeItem =
-    expandedIndex !== null ? items[expandedIndex] ?? null : null;
+  const topThree = items.slice(0, 3);
+  const fourth = items[3];
+  const selectedItem = selectedIndex !== null ? items[selectedIndex] : null;
+
+  const toggleSelect = (idx: number) => {
+    setSelectedIndex((prev) => (prev === idx ? null : idx));
+  };
 
   return (
     <section
@@ -218,289 +318,172 @@ export function VanteExperienceSection({
       className="px-4 sm:px-6 md:px-10 py-16 md:py-24 border-t border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] transition-colors duration-300"
     >
       <div className="max-w-[1360px] mx-auto">
-        {/* Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-start gap-5 lg:gap-16">
-          <div className="flex items-center gap-2 lg:w-[220px] shrink-0 lg:pt-3">
-            <span
-              aria-hidden="true"
-              className="w-4 h-4 rounded-full bg-[var(--ink)] text-[var(--bg)] inline-flex items-center justify-center"
-            >
-              <Plus size={10} strokeWidth={2.5} />
-            </span>
-            <span className="text-[13.5px] font-medium tracking-[-0.01em] text-[var(--ink)]">
-              {eyebrow === "EXPERIENCE / TIMELINE" ? "Work history" : eyebrow}
+        {/* Editorial Header matching reference */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-3 items-start mb-10 md:mb-14">
+          <div className="flex items-center gap-2 pt-2">
+            <span className="w-2 h-2 rounded-full bg-[var(--ink)]" aria-hidden="true" />
+            <span className="text-[12.5px] font-medium tracking-[-0.01em] text-[var(--ink)]">
+              {eyebrow}
             </span>
           </div>
 
-          <div className="min-w-0">
-            <h2 className="text-[36px] sm:text-[52px] lg:text-[66px] font-semibold tracking-[-0.045em] leading-[1.02] text-[var(--ink)]">
+          <div className="lg:col-span-2">
+            <h2 className="text-[52px] sm:text-[72px] md:text-[88px] lg:text-[104px] font-medium tracking-[-0.045em] leading-[0.94] text-[var(--ink)]">
               {heading}
             </h2>
+            <p className="mt-2 font-vante-mono text-[13px] font-medium tracking-[-0.01em] text-[var(--ink)]">
+              ©2026
+            </p>
+          </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-[var(--ink)] text-[var(--bg)] px-5 min-h-[44px] sm:min-h-[38px] text-[13px] font-medium tracking-[-0.01em] no-underline hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
-              >
-                <span>Download Resume</span>
-                <ArrowUpRight
-                  size={13}
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/sagar-kumar-sah/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-[var(--pill-border)] px-5 min-h-[44px] sm:min-h-[38px] text-[13px] font-medium tracking-[-0.01em] text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
-              >
-                <span>View LinkedIn</span>
-                <ArrowUpRight
-                  size={13}
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
-            </div>
+          <div className="flex items-center lg:justify-end gap-2 pt-2">
+            <a
+              href="https://www.linkedin.com/in/sagar-kumar-sah/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pill-border)] px-4 h-[38px] text-[12px] font-medium text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
+            >
+              <span>View LinkedIn</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
           </div>
         </div>
 
-        {/* Desktop 4-Column Alternating Split-Card Grid */}
-        <div className="hidden lg:grid mt-12 grid-cols-4 gap-3.5 items-stretch">
-          {items.map((item, idx) => {
-            const isCompanyTop = idx % 2 === 0;
-            const isExpanded = expandedIndex === idx;
-
-            const companyCard = (
-              <div className="rounded-[16px] bg-[var(--surface)] border border-[var(--line)]/70 px-4 py-3.5 flex items-center gap-3.5 transition-colors duration-200 group-hover:border-[var(--ink)]/25">
-                {item.logoSrc ? (
-                  <img
-                    src={item.logoSrc}
-                    alt={`${item.company} logo`}
-                    loading="lazy"
-                    className="w-10 h-10 rounded-[10px] object-cover border border-[var(--line)]/70 bg-white shrink-0"
-                  />
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="w-10 h-10 rounded-[10px] bg-[var(--ink)] text-[var(--bg)] flex items-center justify-center text-[13px] font-semibold tracking-[-0.02em] shrink-0"
-                  >
-                    {item.monogram}
-                  </span>
-                )}
-                <div className="min-w-0">
-                  <div className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--ink)] truncate">
-                    {item.company}
-                  </div>
-                  <div className="text-[12.5px] text-[var(--mid)] truncate mt-0.5">
-                    {item.shortPeriod}
-                  </div>
-                </div>
-              </div>
-            );
-
-            const roleCard = (
-              <div
-                className={`rounded-[16px] bg-[var(--surface)] border p-6 flex-1 min-h-[210px] flex flex-col justify-between relative transition-colors duration-200 ${
-                  isExpanded
-                    ? "border-[var(--ink)]/45"
-                    : "border-[var(--line)]/70 group-hover:border-[var(--ink)]/25"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`self-end text-[var(--ink)]/75 transition-transform duration-200 ${
-                    isExpanded ? "rotate-45" : ""
-                  }`}
-                >
-                  <Plus size={16} strokeWidth={1.75} />
+        {/* 4-Column Fabrica-style Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
+          {/* Column 1: Overview + Company Logos + Download Resume Pill */}
+          <div className="rounded-[16px] bg-[var(--surface)] border border-[var(--line)] p-6 flex flex-col justify-between min-h-[360px] lg:min-h-[420px]">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-baseline gap-0.5 shrink-0">
+                <span className="text-[44px] sm:text-[48px] font-normal tracking-[-0.04em] leading-none text-[var(--ink)]">
+                  0{items.length}
                 </span>
+                <span className="text-[14px] text-[var(--mid)]">/roles</span>
+              </div>
+              <p className="text-[12.5px] leading-[1.45] text-[var(--mid)] max-w-[180px]">
+                Product design, AI workflows &amp; security — building interfaces that actually work.
+              </p>
+            </div>
 
-                <div className="mt-6">
-                  <h3 className="text-[22px] sm:text-[24px] font-semibold tracking-[-0.03em] leading-[1.14] text-[var(--ink)]">
-                    {item.role}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.45] text-[var(--mid)] line-clamp-3">
-                    {item.description}
+            <div className="mt-8">
+              <p className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--ink)] mb-3">
+                Sagar Shah®
+              </p>
+
+              <div className="flex items-center justify-between gap-3 mb-5">
+                <div className="flex items-center -space-x-2">
+                  {items.map((item) => (
+                    <CompanyAvatar key={item.number} item={item} size="sm" />
+                  ))}
+                </div>
+                <div className="text-right">
+                  <div className="inline-flex items-center gap-0.5" aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <span
+                        key={i}
+                        className="w-1.5 h-1.5 rounded-full bg-[var(--ink)]"
+                      />
+                    ))}
+                  </div>
+                  <p className="text-[10.5px] text-[var(--mid)] mt-1">
+                    UI/UX &amp; Security
                   </p>
                 </div>
               </div>
-            );
 
-            return (
-              <button
-                key={`${item.number}-${item.company}`}
-                type="button"
-                aria-expanded={isExpanded}
-                onClick={() => setExpandedIndex(isExpanded ? null : idx)}
-                className="group flex flex-col gap-3.5 text-left h-full bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] rounded-[16px]"
+              <a
+                href={resumeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full h-[46px] rounded-full bg-[var(--ink)] text-[var(--bg)] inline-flex items-center justify-center gap-2 text-[13px] font-medium no-underline hover:opacity-85 transition-opacity"
               >
-                {isCompanyTop ? (
-                  <>
-                    {companyCard}
-                    {roleCard}
-                  </>
-                ) : (
-                  <>
-                    {roleCard}
-                    {companyCard}
-                  </>
-                )}
-              </button>
-            );
-          })}
-        </div>
+                <span>Download Resume</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
 
-        {/* Desktop Expandable Detail Panel */}
-        {activeItem && (
-          <div className="hidden lg:block">
-            <ExperienceDetailPanel
-              item={activeItem}
-              reducedMotion={reducedMotion}
-              onClose={() => setExpandedIndex(null)}
+          {/* Columns 2, 3, 4: Alternating Bento Experience Cards */}
+          {topThree.map((item, idx) => (
+            <BentoExperienceColumn
+              key={item.number}
+              item={item}
+              index={idx}
+              isSelected={selectedIndex === idx}
+              headerPosition={idx === 1 ? "bottom" : "top"}
+              onSelect={() => toggleSelect(idx)}
             />
-          </div>
-        )}
+          ))}
+        </div>
 
-        {/* Mobile & Tablet Vertical Accordion (Freelance expanded by default) */}
-        <div className="lg:hidden mt-8 flex flex-col gap-3">
-          {items.map((item, idx) => {
-            const isOpen = mobileOpen === idx;
-            const panelId = `${id}-mobile-panel-${idx}`;
-            return (
-              <div
-                key={`mobile-${item.number}-${item.company}`}
-                className="rounded-[16px] bg-[var(--surface)] border border-[var(--line)]/70 overflow-hidden"
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setMobileOpen(isOpen ? null : idx)}
-                  className="w-full p-4 min-h-[64px] flex items-center justify-between gap-3 text-left bg-transparent border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    {item.logoSrc ? (
-                      <img
-                        src={item.logoSrc}
-                        alt={`${item.company} logo`}
-                        loading="lazy"
-                        className="w-10 h-10 rounded-[10px] object-cover border border-[var(--line)]/70 bg-white shrink-0"
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="w-10 h-10 rounded-[10px] bg-[var(--ink)] text-[var(--bg)] flex items-center justify-center text-[13px] font-semibold tracking-[-0.02em] shrink-0"
-                      >
-                        {item.monogram}
-                      </span>
-                    )}
-                    <div className="min-w-0">
-                      <div className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--ink)] truncate">
-                        {item.company}
-                      </div>
-                      <div className="text-[13.5px] font-medium text-[var(--ink)]/85 truncate">
-                        {item.role}
-                      </div>
-                      <div className="text-[12px] text-[var(--mid)] truncate mt-0.5">
-                        {item.shortPeriod}
-                      </div>
-                    </div>
+        {/* Second Balanced Row: 4th Experience (THIRANEX) + Education */}
+        <div className="mt-3 grid grid-cols-1 lg:grid-cols-4 gap-3">
+          {fourth && (
+            <button
+              type="button"
+              onClick={() => toggleSelect(3)}
+              aria-expanded={selectedIndex === 3}
+              className={`lg:col-span-2 text-left rounded-[16px] bg-[var(--surface)] border transition-colors p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] ${
+                selectedIndex === 3
+                  ? "border-[var(--ink)]"
+                  : "border-[var(--line)] hover:border-[var(--ink)]/40"
+              }`}
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <CompanyAvatar item={fourth} />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                      {fourth.company}
+                    </span>
+                    <span className="font-vante-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--mid)]">
+                      · {fourth.shortPeriod}
+                    </span>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className={`w-9 h-9 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--ink)] shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-45" : ""
-                    }`}
-                  >
-                    <Plus size={15} strokeWidth={1.75} />
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div id={panelId} className="px-4 pb-5 pt-3 border-t border-[var(--line)]">
-                    <div className="flex flex-wrap items-center gap-2 font-vante-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--mid)] mb-3">
-                      <span>{item.date}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{item.employmentType}</span>
-                    </div>
-                    <p className="text-[15px] leading-[1.6] text-[var(--mid)]">
-                      {item.description}
-                    </p>
-                    <ul className="mt-4 space-y-2 list-none p-0 m-0">
-                      {item.contributions.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-2.5 text-[14px] leading-[1.55] text-[var(--ink)]"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="font-vante-mono text-[11px] text-[var(--mid)] mt-1 shrink-0"
-                          >
-                            •
-                          </span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-4 pt-4 border-t border-[var(--line)] flex flex-wrap gap-1.5">
-                      {item.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded-full border border-[var(--line)] px-3 py-1 font-vante-mono text-[11px] text-[var(--mid)]"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                    {item.ctaLabel && item.ctaTo ? (
-                      <Link
-                        to={item.ctaTo}
-                        className="mt-4 inline-flex items-center gap-1.5 min-h-[44px] text-[13px] font-medium text-[var(--ink)] no-underline"
-                      >
-                        <span>{item.ctaLabel}</span>
-                        <ArrowUpRight size={14} aria-hidden="true" />
-                      </Link>
-                    ) : item.ctaLabel && item.ctaHref ? (
-                      <a
-                        href={item.ctaHref}
-                        target={item.ctaHref.startsWith("#") ? undefined : "_blank"}
-                        rel={
-                          item.ctaHref.startsWith("#")
-                            ? undefined
-                            : "noopener noreferrer"
-                        }
-                        className="mt-4 inline-flex items-center gap-1.5 min-h-[44px] text-[13px] font-medium text-[var(--ink)] no-underline"
-                      >
-                        <span>{item.ctaLabel}</span>
-                        <ArrowUpRight size={14} aria-hidden="true" />
-                      </a>
-                    ) : null}
-                  </div>
-                )}
+                  <p className="text-[13.5px] text-[var(--mid)] mt-0.5">
+                    {fourth.role}
+                  </p>
+                </div>
               </div>
-            );
-          })}
-        </div>
 
-        {/* Bottom Education Pill Bar */}
-        <div className="mt-3.5 rounded-[16px] bg-[var(--surface)] border border-[var(--line)]/70 px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3.5">
-            <span className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
-              B.Tech in Cyber Security
-            </span>
-            <span className="text-[14.5px] text-[var(--mid)]">
-              Godavari Institute of Engineering &amp; Technology (GIET)
+              <span
+                className={`w-8 h-8 rounded-full border border-[var(--line)] inline-flex items-center justify-center text-[var(--mid)] shrink-0 transition-transform duration-200 ${
+                  selectedIndex === 3
+                    ? "rotate-45 text-[var(--ink)] border-[var(--ink)]"
+                    : ""
+                }`}
+              >
+                <Plus size={14} aria-hidden="true" />
+              </span>
+            </button>
+          )}
+
+          <div className="lg:col-span-2 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span className="font-vante-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--mid)] block mb-1">
+                EDUCATION
+              </span>
+              <span className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--ink)] block">
+                B.Tech in Cyber Security
+              </span>
+              <span className="text-[13.5px] text-[var(--mid)]">
+                Godavari Institute of Engineering &amp; Technology (GIET)
+              </span>
+            </div>
+            <span className="font-vante-mono text-[11px] uppercase tracking-[0.06em] text-[var(--mid)] shrink-0">
+              2023 – 2027
             </span>
           </div>
-          <span className="text-[14px] text-[var(--mid)] shrink-0">
-            2023 – 2027
-          </span>
         </div>
+
+        {/* Expandable Full Detail Panel when any card is clicked */}
+        {selectedItem && (
+          <ExperienceDetailPanel
+            item={selectedItem}
+            reducedMotion={reducedMotion}
+            onClose={() => setSelectedIndex(null)}
+          />
+        )}
       </div>
     </section>
   );

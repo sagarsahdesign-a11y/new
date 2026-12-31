@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router";
-import { RESUME_URL } from "../../../data/securityPortfolio";
+import { RESUME_URL, UIUX_RESUME_URL } from "../../../data/securityPortfolio";
 import { EyeFollowButton } from "../vante/EyeFollowButton";
 
 export function SagarFooter() {
@@ -26,7 +26,7 @@ export function SagarFooter() {
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href={RESUME_URL}
+                href={isSecurity ? RESUME_URL : UIUX_RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-full border border-[var(--pill-border)] px-5 min-h-[44px] text-[11px] font-vante-mono uppercase tracking-[0.06em] text-[var(--ink)] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
