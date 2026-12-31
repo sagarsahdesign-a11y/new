@@ -7,6 +7,7 @@ export interface StackProjectItem {
   number: string;
   title: string;
   category: string;
+  description?: string;
   image: string;
   to?: string;
   href?: string;
@@ -110,7 +111,7 @@ export function StackedProjectDeck({
       id={id}
       ref={trackRef}
       className="relative w-full border-t border-[var(--line)]"
-      style={{ height: `${Math.max(200, count * (isMobile ? 65 : 85))}vh` }}
+      style={{ height: `${isMobile ? Math.max(150, count * 28) : Math.max(200, count * 85)}vh` }}
     >
       <div className="sticky top-0 h-[100dvh] overflow-hidden flex flex-col justify-between py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 bg-[var(--bg)] transition-colors duration-300">
         {/* Top Header */}
@@ -205,15 +206,22 @@ export function StackedProjectDeck({
         </div>
 
         {/* Bottom Metadata & Controls */}
-        <div className="max-w-[1360px] w-full mx-auto pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[var(--line)]">
-          <div className="flex items-center gap-3">
-            <span className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--mid)]">
-              STACK {current.number} / {count < 10 ? `0${count}` : count}
-            </span>
-            <span className="text-[var(--line)]">|</span>
-            <span className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--mid)]">
-              {current.category}
-            </span>
+        <div className="max-w-[1360px] w-full mx-auto pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-[var(--line)]">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3">
+              <span className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--mid)]">
+                STACK {current.number} / {count < 10 ? `0${count}` : count}
+              </span>
+              <span className="text-[var(--line)]">|</span>
+              <span className="font-vante-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink)]">
+                {current.category}
+              </span>
+            </div>
+            {current.description && (
+              <p className="mt-1.5 text-[14px] sm:text-[15px] text-[var(--mid)] truncate max-w-[54ch]">
+                <span className="text-[var(--ink)] font-medium">{current.title}</span> — {current.description}
+              </p>
+            )}
           </div>
 
           <div className="flex items-center gap-2.5">

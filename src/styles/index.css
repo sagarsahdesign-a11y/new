@@ -345,7 +345,7 @@ body {
 
 @media (max-width: 760px) {
   #track {
-    height: 360vh;
+    height: 220vh;
   }
 
   .stage {
@@ -394,15 +394,15 @@ body {
   }
 
   .hl {
-    font-size: clamp(28px, 9.5vw, 52px);
+    font-size: clamp(26px, 8.8vw, 52px);
   }
 
   #l1 {
-    top: calc(50% - 1.75em);
+    top: calc(50% - 2.35em);
   }
 
   #l2 {
-    top: calc(50% + .65em);
+    top: calc(50% + 1.15em);
   }
 
   #l1 span {
@@ -443,6 +443,7 @@ body {
   .bot .r {
     font-size: 10.5px;
     gap: 8px;
+    min-height: 44px;
   }
 
   .bot .r:after {

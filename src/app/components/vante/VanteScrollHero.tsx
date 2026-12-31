@@ -23,6 +23,7 @@ interface VanteScrollHeroProps {
   bottomLeft: string;
   bottomMid: [string, string, string, string];
   bottomRight: string;
+  bottomHref?: string;
   hintText?: string;
   switchLabel: string;
   switchTo: string;
@@ -38,6 +39,7 @@ export function VanteScrollHero({
   bottomLeft,
   bottomMid,
   bottomRight,
+  bottomHref = '#projects',
   hintText = 'SCROLL TO EXPLORE',
   switchLabel,
   switchTo,
@@ -442,20 +444,44 @@ void main(){
         renderer.dispose();
       };
 
+      let isHeroInView = true;
+      const heroIo =
+        typeof IntersectionObserver !== 'undefined' && trackRef.current
+          ? new IntersectionObserver(
+              (entries) => {
+                isHeroInView = entries[0]?.isIntersecting ?? true;
+              },
+              { threshold: 0.01 }
+            )
+          : null;
+      if (heroIo && trackRef.current) heroIo.observe(trackRef.current);
+
       const loop = () => {
         if (disposed) return;
-        p += (target - p) * 0.09;
-        if (Math.abs(target - p) < 0.00005) p = target;
-        for (const c of cards) {
-          if (c.v) {
-            if (c.mesh.visible && c.v.paused) c.v.play().catch(() => { });
-            else if (!c.mesh.visible && !c.v.paused) c.v.pause();
+        if (isHeroInView) {
+          p += (target - p) * 0.09;
+          if (Math.abs(target - p) < 0.00005) p = target;
+          for (const c of cards) {
+            if (c.v) {
+              if (c.mesh.visible && c.v.paused) c.v.play().catch(() => { });
+              else if (!c.mesh.visible && !c.v.paused) c.v.pause();
+            }
+          }
+          renderScene();
+        } else {
+          for (const c of cards) {
+            if (c.v && !c.v.paused) c.v.pause();
           }
         }
-        renderScene();
         rafId = requestAnimationFrame(loop);
       };
       rafId = requestAnimationFrame(loop);
+
+      const prevCleanup = cleanupListeners;
+      cleanupListeners = () => {
+        heroIo?.disconnect();
+        prevCleanup?.();
+      };
     })();
 
     return () => {
@@ -526,7 +552,20 @@ void main(){
             <s>/</s>
             {bottomMid[3]}
           </div>
-          <div className="r">{bottomRight}</div>
+          <a
+            href={bottomHref}
+            onClick={(e) => {
+              if (bottomHref.startsWith('#')) {
+                e.preventDefault();
+                document
+                  .getElementById(bottomHref.slice(1))
+                  ?.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+            className="r no-underline text-inherit cursor-pointer"
+          >
+            {bottomRight}
+          </a>
         </footer>
         <div id="name" ref={nameRef} />
       </main>

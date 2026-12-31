@@ -63,7 +63,7 @@ export function SagarNav() {
             {isSecurity ? (
               <Link
                 to="/"
-                className="inline-flex items-center justify-center rounded-full border border-[var(--pill-border)] text-[var(--ink)] px-3 sm:px-4 h-[32px] text-[10.5px] sm:text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-full border border-[var(--pill-border)] text-[var(--ink)] px-3 sm:px-4 min-h-[40px] sm:min-h-0 sm:h-[32px] text-[10.5px] sm:text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors whitespace-nowrap"
               >
                 <span className="hidden sm:inline">UI/UX DESIGN</span>
                 <span className="sm:hidden">UI/UX</span>
@@ -71,7 +71,7 @@ export function SagarNav() {
             ) : (
               <Link
                 to="/security"
-                className="inline-flex items-center justify-center rounded-full border border-[var(--pill-border)] text-[var(--ink)] px-3 sm:px-4 h-[32px] text-[10.5px] sm:text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-full border border-[var(--pill-border)] text-[var(--ink)] px-3 sm:px-4 min-h-[40px] sm:min-h-0 sm:h-[32px] text-[10.5px] sm:text-[12px] font-medium tracking-[0.06em] no-underline hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors whitespace-nowrap"
               >
                 <span className="hidden sm:inline">CYBER SECURITY</span>
                 <span className="sm:hidden">SECURITY</span>
@@ -88,7 +88,7 @@ export function SagarNav() {
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--pill-border)] text-[var(--ink)] bg-transparent px-3 sm:px-4 h-[32px] text-[10.5px] sm:text-[12px] font-medium tracking-[0.06em] cursor-pointer hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--pill-border)] text-[var(--ink)] bg-transparent px-3 sm:px-4 min-h-[40px] sm:min-h-0 sm:h-[32px] text-[10.5px] sm:text-[12px] font-medium tracking-[0.06em] cursor-pointer hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors whitespace-nowrap"
             >
               <span>MENU</span>
               <HamburgerMenuIcon isOpen={menuOpen} size={16} strokeWidth={2.5} />

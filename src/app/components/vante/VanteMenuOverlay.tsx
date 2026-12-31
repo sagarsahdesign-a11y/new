@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { Link, useLocation } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { RESUME_URL, UIUX_RESUME_URL } from '../../../data/securityPortfolio';
 
 interface MenuLink {
   label: string;
-  id: string;
+  id?: string;
+  to?: string;
 }
 
 export function VanteMenuOverlay({
@@ -22,6 +23,7 @@ export function VanteMenuOverlay({
   switchTo: string;
 }) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const isSecurity = pathname.startsWith('/security');
   const resumeHref = isSecurity ? RESUME_URL : UIUX_RESUME_URL;
   const prefersReducedMotion = useReducedMotion();
@@ -66,19 +68,30 @@ export function VanteMenuOverlay({
     };
   }, [open, onClose, prefersReducedMotion]);
 
-  const jumpTo = (id: string) => {
+  const handleItemClick = (item: MenuLink) => {
     onClose();
-    requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    });
+    if (item.to) {
+      navigate(item.to);
+      return;
+    }
+    if (item.id) {
+      requestAnimationFrame(() => {
+        document.getElementById(item.id!)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
   };
 
-  const footerItems = [
+  const mainLinks: MenuLink[] = [
+    ...links.map((item) =>
+      item.id === 'about' && !item.to ? { ...item, to: '/about' } : item
+    ),
     {
-      title: isSecurity ? 'UI/UX Design' : 'Cyber Security',
+      label: isSecurity ? 'UI/UX Design' : 'Cyber Security',
       to: switchTo,
-      external: false,
     },
+  ];
+
+  const footerItems = [
     {
       title: 'Resume',
       href: resumeHref,
@@ -87,6 +100,11 @@ export function VanteMenuOverlay({
     {
       title: 'LinkedIn',
       href: 'https://www.linkedin.com/in/sagar-kumar-sah/',
+      external: true,
+    },
+    {
+      title: 'GitHub',
+      href: 'https://github.com/sagarsahdesign-a11y',
       external: true,
     },
     {
@@ -174,11 +192,11 @@ export function VanteMenuOverlay({
               className="flex flex-col gap-1 my-8 sm:my-10"
             >
               {showItems &&
-                links.map((item, i) => {
+                mainLinks.map((item, i) => {
                   const isHovered = hoveredNav === i;
                   return (
                     <div
-                      key={item.id}
+                      key={item.label}
                       style={{
                         perspective: '70px',
                         perspectiveOrigin: 'bottom',
@@ -226,7 +244,7 @@ export function VanteMenuOverlay({
 
                         <button
                           type="button"
-                          onClick={() => jumpTo(item.id)}
+                          onClick={() => handleItemClick(item)}
                           className="text-left text-[30px] sm:text-[38px] font-medium tracking-[-0.03em] leading-[1.18] min-h-[44px] text-[var(--bg)] bg-transparent border-none p-0 cursor-pointer focus-visible:outline-none focus-visible:underline"
                         >
                           {item.label}

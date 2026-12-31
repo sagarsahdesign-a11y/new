@@ -46,7 +46,20 @@ export function SagarFooter() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-10 sm:gap-14 md:pr-6">
+          <div className="flex flex-col items-start md:items-end gap-6 md:pr-6">
+            <Link
+              to={isSecurity ? "/" : "/security"}
+              className="inline-flex items-center gap-2 min-h-[44px] text-[20px] md:text-[22px] font-normal tracking-[-0.02em] text-[var(--ink)] no-underline hover:text-[var(--mid)] transition-colors"
+            >
+              <span>
+                {isSecurity
+                  ? "Switch to UI/UX Portfolio"
+                  : "Switch to Cyber Security Portfolio"}
+              </span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+
+            <div className="flex flex-wrap gap-10 sm:gap-14">
             <ul className="space-y-1.5 text-[18px] md:text-[20px] font-normal tracking-[-0.02em] list-none p-0 m-0">
               <li>
                 <a
@@ -110,6 +123,7 @@ export function SagarFooter() {
                 </Link>
               </li>
             </ul>
+            </div>
           </div>
         </div>
 

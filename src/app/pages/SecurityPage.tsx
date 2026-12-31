@@ -195,6 +195,7 @@ export default function SecurityPage() {
         bottomLeft="Controlled attack replay, Wazuh SIEM rules and security tooling by Sagar Shah."
         bottomMid={["WAZUH", "MITRE", "CLOUD", "RESEARCH"]}
         bottomRight="EXPLORE SECURITY"
+        bottomHref="#sec-projects"
         hintText="SCROLL TO EXPLORE"
         switchLabel="UI/UX DESIGN"
         switchTo="/"

@@ -5,7 +5,7 @@ import imgMountainBrew from '../../../assets/mountainbrew-card-cover.jpg';
 import imgAirX from '../../../assets/airx-card-cover.jpg';
 import imgActivePulse from '../../../assets/activepulse-card-cover.jpg';
 import imgZumlo from '../../../assets/zumlo-card-cover.jpg';
-import imgShieldUX from '../../../assets/security/shieldux.jpg';
+import imgShieldUX from '../../../assets/shieldux-uiux-cover.jpg';
 
 const expertiseItems = [
   {
@@ -92,9 +92,9 @@ const expertiseItems = [
     tags: 'Prototyping, Micro-interactions, Motion',
     color: '#E5E4EC',
     focus: 64,
-    button: 'Explore Security UI',
-    link: '/security',
-    newTab: false,
+    button: 'Launch ShieldUX',
+    link: 'https://shield-ux.vercel.app/',
+    newTab: true,
     videoSrc: '/videos/showcase/07-sunriot.mp4',
     image: {
       src: imgShieldUX,

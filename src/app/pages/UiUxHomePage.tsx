@@ -2,7 +2,6 @@ import { useState } from "react";
 import { projects } from "../../data/projects";
 import { VanteScrollHero, type VanteCardItem } from "../components/vante/VanteScrollHero";
 import { VanteMenuOverlay } from "../components/vante/VanteMenuOverlay";
-import { TravelGallerySection, FoodMarqueeSection } from "../components/vante/VanteGalleryAndFood";
 import { StackedProjectDeck, type StackProjectItem } from "../components/vante/StackedProjectDeck";
 import { VanteAboutSection } from "../components/vante/VanteAboutSection";
 import { VanteExperienceSection, type ExperienceEntry } from "../components/vante/VanteExperienceSection";
@@ -103,9 +102,11 @@ const uiuxStackItems: StackProjectItem[] = projects.map((p, idx) => ({
   id: p.id,
   number: `0${idx + 1}`,
   title: p.bottomTitle,
-  category: p.bottomCategory,
+  category: p.label ?? p.bottomCategory,
+  description: p.description,
   image: p.image,
   to: p.caseStudy,
+  href: p.caseStudy ? undefined : p.link,
 }));
 
 const uiuxRibbonItems: VanteCardItem[] = [
@@ -128,9 +129,9 @@ export default function UiUxHomePage() {
       <VanteScrollHero
         key="uiux-hero"
         items={uiuxRibbonItems}
-        line1="DESIGN IN"
-        line2="SYSTEMS"
-        caption="Product design, interfaces and systems that actually work."
+        line1="PRODUCT"
+        line2="DESIGNER"
+        caption="I'm Sagar, a Product Designer building web and mobile experiences across fintech, wellness and AI."
         bottomLeft="UI/UX case studies, design systems and interactive builds by Sagar Shah in Bengaluru."
         bottomMid={["UI/UX", "SYSTEMS", "SECURITY", "CODE"]}
         bottomRight="VIEW CASE STUDIES"
@@ -174,16 +175,13 @@ export default function UiUxHomePage() {
         description="I've worked with clients and startups to turn complex ideas into intuitive digital experiences. My favourite part of design is figuring out why something feels difficult and finding a simpler way to make it work."
         primaryLabel="Download Resume"
         secondaryLabel="More About Me"
-        secondaryHref="#contact"
+        secondaryHref="/about"
       />
 
       {/* 4. Recent Experience */}
       <VanteExperienceSection id="experience" items={uiuxExperience} />
 
-      {/* 4. Travel Photography Flip Book */}
-      <TravelGallerySection />
-
-      {/* 5. Capabilities Swatch Accordion (under Travel, above Food) */}
+      {/* 5. Capabilities Swatch Accordion */}
       <section
         id="contact"
         className="px-4 sm:px-6 md:px-10 py-16 md:py-24 border-t border-[var(--line)]"
@@ -199,9 +197,6 @@ export default function UiUxHomePage() {
           <DesignExpertiseSwatch />
         </div>
       </section>
-
-      {/* 6. Food & Midnight Cooking Marquee */}
-      <FoodMarqueeSection />
     </div>
   );
 }

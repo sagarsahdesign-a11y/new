@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, Plus } from 'lucide-react';
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { RESUME_URL, UIUX_RESUME_URL } from '../../../data/securityPortfolio';
 
 interface VanteAboutSectionProps {
@@ -197,19 +197,33 @@ export function VanteAboutSection({
               <span>{primaryLabel}</span>
             </a>
 
-            <a
-              href={secondaryHref}
-              target={secondaryHref.startsWith('http') ? '_blank' : undefined}
-              rel={secondaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-              className="group inline-flex items-center gap-2 rounded-full border border-[var(--pill-border)] bg-transparent text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] hover:scale-[1.03] active:scale-[0.97] px-6 min-h-[44px] text-[13px] font-medium no-underline transition-all duration-200"
-            >
-              <span>{secondaryLabel}</span>
-              <ArrowRight
-                size={14}
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5"
-              />
-            </a>
+            {secondaryHref.startsWith('/') ? (
+              <Link
+                to={secondaryHref}
+                className="group inline-flex items-center gap-2 rounded-full border border-[var(--pill-border)] bg-transparent text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] hover:scale-[1.03] active:scale-[0.97] px-6 min-h-[44px] text-[13px] font-medium no-underline transition-all duration-200"
+              >
+                <span>{secondaryLabel}</span>
+                <ArrowRight
+                  size={14}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
+              </Link>
+            ) : (
+              <a
+                href={secondaryHref}
+                target={secondaryHref.startsWith('http') ? '_blank' : undefined}
+                rel={secondaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className="group inline-flex items-center gap-2 rounded-full border border-[var(--pill-border)] bg-transparent text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] hover:scale-[1.03] active:scale-[0.97] px-6 min-h-[44px] text-[13px] font-medium no-underline transition-all duration-200"
+              >
+                <span>{secondaryLabel}</span>
+                <ArrowRight
+                  size={14}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
+              </a>
+            )}
           </div>
         </div>
       </div>

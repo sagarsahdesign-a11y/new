@@ -322,7 +322,7 @@ export function DrawingCanvasSection() {
           />
 
           {/* Bottom Centered Floating Toolbar */}
-          <div className="absolute bottom-3 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 rounded-2xl sm:rounded-full border border-[var(--line)] bg-[var(--bg)]/92 backdrop-blur-md px-3 py-2 shadow-lg">
+          <div className="absolute bottom-3 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 rounded-2xl sm:rounded-full border border-[var(--line)] bg-[var(--bg)]/95 sm:backdrop-blur-md px-3 py-2 shadow-lg">
             {/* Drawing Tools */}
             <div className="flex items-center gap-1">
               {tools.map((t) => {
@@ -335,7 +335,7 @@ export function DrawingCanvasSection() {
                     aria-label={t.label}
                     aria-pressed={active}
                     title={t.label}
-                    className={`w-8 h-8 rounded-full inline-flex items-center justify-center border-0 transition-colors cursor-pointer ${
+                    className={`w-10 h-10 sm:w-8 sm:h-8 rounded-full inline-flex items-center justify-center border-0 transition-colors cursor-pointer ${
                       active
                         ? "bg-[var(--ink)] text-[var(--bg)]"
                         : "bg-transparent text-[var(--mid)] hover:text-[var(--ink)]"
@@ -362,7 +362,7 @@ export function DrawingCanvasSection() {
                       if (tool === "eraser") setTool("pen");
                     }}
                     aria-label={`Color ${c}`}
-                    className={`w-5 h-5 rounded-full border cursor-pointer transition-transform ${
+                    className={`w-7 h-7 sm:w-5 sm:h-5 rounded-full border cursor-pointer transition-transform ${
                       active ? "scale-115 ring-2 ring-[var(--ink)] ring-offset-1 ring-offset-[var(--bg)]" : "border-[var(--line)]"
                     }`}
                     style={{ backgroundColor: c }}
@@ -397,7 +397,7 @@ export function DrawingCanvasSection() {
                 aria-label="Toggle grid"
                 aria-pressed={showGrid}
                 title="Toggle grid"
-                className={`w-8 h-8 rounded-full inline-flex items-center justify-center border-0 cursor-pointer transition-colors ${
+                className={`w-10 h-10 sm:w-8 sm:h-8 rounded-full inline-flex items-center justify-center border-0 cursor-pointer transition-colors ${
                   showGrid
                     ? "text-[var(--ink)] bg-[var(--surface-2)]"
                     : "text-[var(--mid)] bg-transparent hover:text-[var(--ink)]"
@@ -411,7 +411,7 @@ export function DrawingCanvasSection() {
                 disabled={historyIndex <= 0}
                 aria-label="Undo"
                 title="Undo"
-                className="w-8 h-8 rounded-full inline-flex items-center justify-center border-0 bg-transparent text-[var(--mid)] hover:text-[var(--ink)] disabled:opacity-35 cursor-pointer"
+                className="w-10 h-10 sm:w-8 sm:h-8 rounded-full inline-flex items-center justify-center border-0 bg-transparent text-[var(--mid)] hover:text-[var(--ink)] disabled:opacity-35 cursor-pointer"
               >
                 <Undo2 size={15} />
               </button>
@@ -421,7 +421,7 @@ export function DrawingCanvasSection() {
                 disabled={historyIndex >= history.length - 1}
                 aria-label="Redo"
                 title="Redo"
-                className="w-8 h-8 rounded-full inline-flex items-center justify-center border-0 bg-transparent text-[var(--mid)] hover:text-[var(--ink)] disabled:opacity-35 cursor-pointer"
+                className="w-10 h-10 sm:w-8 sm:h-8 rounded-full inline-flex items-center justify-center border-0 bg-transparent text-[var(--mid)] hover:text-[var(--ink)] disabled:opacity-35 cursor-pointer"
               >
                 <Redo2 size={15} />
               </button>
@@ -430,7 +430,7 @@ export function DrawingCanvasSection() {
                 onClick={handleClear}
                 aria-label="Clear canvas"
                 title="Clear"
-                className="w-8 h-8 rounded-full inline-flex items-center justify-center border-0 bg-transparent text-[var(--mid)] hover:text-[var(--ink)] cursor-pointer"
+                className="w-10 h-10 sm:w-8 sm:h-8 rounded-full inline-flex items-center justify-center border-0 bg-transparent text-[var(--mid)] hover:text-[var(--ink)] cursor-pointer"
               >
                 <Trash2 size={15} />
               </button>
@@ -439,7 +439,7 @@ export function DrawingCanvasSection() {
                 onClick={handleExport}
                 aria-label="Download sketch PNG"
                 title="Download PNG"
-                className="w-8 h-8 rounded-full inline-flex items-center justify-center border-0 bg-transparent text-[var(--mid)] hover:text-[var(--ink)] cursor-pointer"
+                className="w-10 h-10 sm:w-8 sm:h-8 rounded-full inline-flex items-center justify-center border-0 bg-transparent text-[var(--mid)] hover:text-[var(--ink)] cursor-pointer"
               >
                 <Download size={15} />
               </button>

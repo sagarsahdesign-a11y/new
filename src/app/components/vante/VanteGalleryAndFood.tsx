@@ -8,7 +8,7 @@ import imgFood5 from "figma:asset/04394adaeefdec28605b45cb1e77c2f76796c480.png";
 import imgFood6 from "figma:asset/9010ead2ba0dca5c33776b9cfc2add11c7f93a59.png";
 import imgFood7 from "figma:asset/9c2227835aaa01243b24b463034a2d710c91c77b.png";
 
-const foods = [
+export const SAGAR_FOOD_PHOTOS = [
   { src: "/food/chicken-wrap-luffy.jpg", label: "Spicy chicken wrap & One Piece" },
   { src: "/food/homemade-pizza.jpg", label: "Homemade paneer pizza — fresh in the oven" },
   { src: "/food/rotisserie-chicken.jpg", label: "Rotisserie chicken skewers" },
@@ -22,6 +22,8 @@ const foods = [
   { src: imgFood6, label: "Late-night brew" },
   { src: imgFood7, label: "Weekend fuel" },
 ];
+
+const foods = SAGAR_FOOD_PHOTOS;
 
 export const SAGAR_GALLERY_PHOTOS = [
   { src: "/gallery/nepal-stupa-moon.jpg", title: "STUPA FULL MOON", location: "NEPAL" },

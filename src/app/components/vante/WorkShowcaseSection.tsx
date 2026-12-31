@@ -118,7 +118,7 @@ export function WorkShowcaseSection({
     if (video.paused) {
       setUserPaused(false);
       setIsPlaying(true);
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     } else {
       setUserPaused(true);
       setIsPlaying(false);
@@ -160,18 +160,22 @@ export function WorkShowcaseSection({
         </div>
       </div>
 
-      {/* Compact 16:9 Looping Reel Stage — 100% clean, zero text on video */}
+      {/* Full 16:9 Looping Reel Stage — zero cropping, aligned flush with editorial container */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-10">
-        <div className="relative w-full max-w-[1040px] mx-auto aspect-video bg-black border border-[var(--line)] overflow-hidden">
+        <div className="relative w-full aspect-video bg-black border border-[var(--line)] overflow-hidden">
           <video
             ref={videoRef}
-            key={activeClip.src}
             src={activeClip.src}
             muted
             playsInline
             autoPlay={!prefersReducedMotion}
             preload="auto"
             onEnded={handleEnded}
+            onCanPlay={() => {
+              if (isInView && !userPaused && isPlaying) {
+                videoRef.current?.play().catch(() => { });
+              }
+            }}
             onClick={togglePlay}
             className="w-full h-full object-contain cursor-pointer block"
           />

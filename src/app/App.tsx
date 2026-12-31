@@ -19,6 +19,7 @@ const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'));
 const Exploit2DetectPage = lazy(() => import('./pages/Exploit2DetectPage'));
 const SecurityCaseStudiesPage = lazy(() => import('./pages/SecurityCaseStudiesPage'));
 const SecurityCaseStudyPage = lazy(() => import('./pages/SecurityCaseStudyPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -63,6 +64,14 @@ export default function App() {
       <SagarNav />
       <Routes>
         <Route path="/" element={<UiUxHomePage />} />
+        <Route
+          path="/about"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-[var(--bg)]" />}>
+              <AboutPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/work/:slug"
           element={
