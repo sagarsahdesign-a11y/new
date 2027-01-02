@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 const SITE_URL = 'https://sagar-sah.com.np';
-const DEFAULT_IMAGE = `${SITE_URL}/gallery/sagar-about-portrait.jpg`;
+const DEFAULT_IMAGE = `${SITE_URL}/gallery/sagar-shah-portrait.jpg`;
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const distDir = path.resolve('dist');

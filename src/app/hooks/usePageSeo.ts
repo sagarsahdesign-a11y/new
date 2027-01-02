@@ -10,7 +10,7 @@ export interface PageSeoConfig {
 }
 
 const SITE_URL = 'https://sagar-sah.com.np';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/gallery/sagar-about-portrait.jpg`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/gallery/sagar-shah-portrait.jpg`;
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -93,7 +93,7 @@ export const PERSON_SCHEMA: Record<string, unknown> = {
   description:
     'Product Designer and UI/UX Designer from Nepal based in Bengaluru, India, designing web and mobile experiences across fintech, wellness, and AI.',
   url: `${SITE_URL}/`,
-  image: `${SITE_URL}/gallery/sagar-about-portrait.jpg`,
+  image: `${SITE_URL}/gallery/sagar-shah-portrait.jpg`,
   email: 'mailto:sagar.sah.design@gmail.com',
   address: {
     '@type': 'PostalAddress',
